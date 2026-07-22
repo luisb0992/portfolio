@@ -87,11 +87,8 @@ watch(proyectsOrdered, () => {
           data-stagger
           class="project-card group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-personal-dark-gray-blue-1/80 backdrop-blur-[2px] transition duration-300 hover:-translate-y-1.5 hover:border-sky-500/40 motion-reduce:transform-none"
         >
-          <router-link
-            :to="{
-              name: 'project',
-              params: { slug: projectSlug(proyect.image, proyect.year) },
-            }"
+          <NuxtLink
+            :to="`/proyecto/${projectSlug(proyect.image, proyect.year)}`"
             class="relative block overflow-hidden"
           >
             <img
@@ -109,20 +106,17 @@ watch(proyectsOrdered, () => {
             <div
               class="pointer-events-none absolute inset-0 bg-gradient-to-t from-personal-dark-blue-1/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             ></div>
-          </router-link>
+          </NuxtLink>
 
           <div class="flex flex-1 flex-col p-5">
             <div class="mb-3 flex items-baseline justify-between gap-3">
               <h3 class="text-xl font-semibold text-white">
-                <router-link
-                  :to="{
-                    name: 'project',
-                    params: { slug: projectSlug(proyect.image, proyect.year) },
-                  }"
+                <NuxtLink
+                  :to="`/proyecto/${projectSlug(proyect.image, proyect.year)}`"
                   class="transition-colors hover:text-sky-300"
                 >
                   {{ proyect.name }}
-                </router-link>
+                </NuxtLink>
               </h3>
               <span class="text-sm tracking-wide text-sky-300/80">{{ proyect.year }}</span>
             </div>
@@ -144,15 +138,12 @@ watch(proyectsOrdered, () => {
             <div
               class="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm font-semibold"
             >
-              <router-link
-                :to="{
-                  name: 'project',
-                  params: { slug: projectSlug(proyect.image, proyect.year) },
-                }"
+              <NuxtLink
+                :to="`/proyecto/${projectSlug(proyect.image, proyect.year)}`"
                 class="text-sky-300 transition-colors hover:text-sky-200"
               >
                 {{ trans("viewCase") }}
-              </router-link>
+              </NuxtLink>
               <a
                 v-if="proyect.url"
                 :href="proyect.url"

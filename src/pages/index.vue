@@ -7,7 +7,22 @@ import Experience from "@/view/partials/Experience.vue";
 import Project from "@/view/partials/Project.vue";
 import Skills from "@/view/partials/Skills.vue";
 import Whoiam from "@/view/partials/Whoiam.vue";
-import { ScrollTrigger } from "@/composables/useGsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+const config = useRuntimeConfig();
+const siteUrl = config.public.siteUrl as string;
+
+useSeoMeta({
+  title: "Luis Annunziato — Full Stack Developer",
+  description:
+    "Portafolio de Luis Annunziato — Ingeniero en Informática y Full Stack Developer. Proyectos web, CRM, eCommerce, eLearning y más.",
+  ogUrl: siteUrl,
+  ogTitle: "Luis Annunziato — Full Stack Developer",
+});
+
+useHead({
+  link: [{ rel: "canonical", href: siteUrl }],
+});
 
 onMounted(async () => {
   await nextTick();

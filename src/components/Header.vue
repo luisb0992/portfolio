@@ -22,8 +22,8 @@ const changeLanguaje = () => {
 };
 
 const toSection = async (id: string) => {
-  if (route.name !== "home") {
-    await router.push({ name: "home", hash: `#${id}` });
+  if (route.path !== "/") {
+    await router.push({ path: "/", hash: `#${id}` });
     return;
   }
 
@@ -79,8 +79,8 @@ const toSection = async (id: string) => {
         </button>
       </nav>
 
-      <router-link
-        :to="{ name: 'home', hash: '#home' }"
+      <NuxtLink
+        :to="{ path: '/', hash: '#home' }"
         class="mb-4 order-first hidden items-center font-medium text-gray-900 sm:flex md:mb-0 lg:order-none lg:w-1/5 lg:justify-center"
         aria-label="Inicio"
       >
@@ -88,7 +88,7 @@ const toSection = async (id: string) => {
           classes="w-12 h-12 bg-gray-200 rounded-full pr-1 aspect-square"
           src="/assets/img/isotipo-luisandev.webp"
         />
-      </router-link>
+      </NuxtLink>
 
       <div class="inline-flex items-center justify-center lg:w-2/5 lg:justify-end">
         <a

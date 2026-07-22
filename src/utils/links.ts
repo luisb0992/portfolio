@@ -6,7 +6,7 @@
  */
 
 import { reactive } from "vue";
-import { Links } from "../Types/common/common";
+import type { Links } from "../Types/common/common";
 
 export default reactive<Links>({
   //   cv: "https://drive.google.com/file/d/16UqBG72RKScikdxpZAax6-6sZvtete7A/view?usp=drive_link",

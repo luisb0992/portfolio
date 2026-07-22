@@ -1,12 +1,13 @@
-/// <reference types="vite/client" />
-
 interface ImportMetaEnv {
   readonly VITE_LANG?: string;
   readonly VITE_DB_URL?: string;
+  readonly NUXT_PUBLIC_DEFAULT_LANG?: string;
 }
 
 interface ImportMeta {
   readonly env: ImportMetaEnv;
+  readonly client: boolean;
+  readonly server: boolean;
 }
 
 interface ViewTransition {
@@ -20,10 +21,4 @@ interface Document {
   startViewTransition?: (
     updateCallback: () => void | Promise<void>
   ) => ViewTransition;
-}
-
-declare module "*.vue" {
-  import type { DefineComponent } from "vue";
-  const component: DefineComponent<object, object, unknown>;
-  export default component;
 }

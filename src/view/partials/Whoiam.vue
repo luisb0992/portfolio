@@ -10,9 +10,10 @@ const router = useRouter();
 
 const heroRoot = ref<HTMLElement | null>(null);
 useHeroShowcase(heroRoot);
+const brandLogo = "/assets/img/isotipo-luisandev.webp";
 
 const goTo = (hash: string) => {
-  router.push({ name: "home", hash });
+  router.push({ path: "/", hash });
 };
 </script>
 
@@ -43,7 +44,7 @@ const goTo = (hash: string) => {
         <div class="hero-logo-wrap relative">
           <span class="hero-logo-ring absolute inset-[-10px] rounded-full border border-sky-400/30"></span>
           <img
-            src="/assets/img/isotipo-luisandev.webp"
+            :src="brandLogo"
             alt="LuisAnDev"
             width="96"
             height="96"

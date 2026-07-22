@@ -1,35 +1,43 @@
 # LuisAnDev — Portfolio
 
-Portfolio personal de Luis Annunziato (Full Stack Developer), construido con Vue 3, Vite, Tailwind CSS, GSAP y Vue Router.
+Portfolio personal de Luis Annunziato (Full Stack Developer), con Nuxt 3 (SSR/SSG), Tailwind CSS y GSAP.
 
 ## Stack
 
-- Vue 3 + TypeScript
-- Vite 6
-- Vue Router 4
+- Nuxt 3 + Vue 3 + TypeScript
 - Tailwind CSS 3
-- GSAP (animaciones)
-- Font Awesome (iconos)
+- GSAP + SplitType
+- `@nuxtjs/sitemap` (SEO)
+- Font Awesome
 
 ## Scripts
 
 ```bash
 npm install
-npm run dev      # desarrollo
-npm run build    # producción
-npm run preview  # preview del build
-npm run lint     # ESLint
-npm run format   # Prettier
+npm run dev       # desarrollo
+npm run build     # producción (prerender + Nitro/Vercel)
+npm run generate  # SSG completo a .output/public
+npm run preview   # preview del build
+npm run lint
+npm run format
 ```
+
+## SEO
+
+- HTML prerenderizado de `/` y `/proyecto/:slug`
+- Meta / Open Graph / Twitter por página
+- JSON-LD (`Person` + `CreativeWork`)
+- `sitemap.xml` y `robots.txt`
 
 ## Estructura
 
-- `src/view/HomeView.vue` — landing (hero, proyectos, skills, contacto)
-- `src/view/ProjectDetailView.vue` — case study por proyecto (`/proyecto/:slug`)
+- `src/pages/index.vue` — home (hero, experiencia, proyectos, skills, contacto)
+- `src/pages/proyecto/[slug].vue` — case study
+- `src/public/` — assets estáticos + `robots.txt`
 - `src/API/DB/` — datos de proyectos (ES / US)
-- `src/composables/useGsap.ts` — animaciones reutilizables
-- `src/lang/` — i18n simple ES/US
+- `src/composables/` — animaciones GSAP
+- `src/lang/` — i18n ES/US
 
 ## Deploy
 
-El build genera estáticos en `dist/`. Compatible con Vercel, Netlify u hosting estático. Para rutas del router en producción, configura fallback a `index.html`.
+Vercel detecta Nuxt automáticamente (`nuxt build`). Node.js 24.x recomendado.

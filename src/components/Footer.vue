@@ -18,8 +18,8 @@ const RRSS: any = inject("RRSS");
       "
     ></div>
     <div class="relative container mx-auto flex flex-col items-center px-5 py-12 sm:flex-row">
-      <router-link
-        :to="{ name: 'home', hash: '#home' }"
+      <NuxtLink
+        :to="{ path: '/', hash: '#home' }"
         class="flex items-center justify-center font-medium md:justify-start"
         aria-label="Inicio"
       >
@@ -27,7 +27,7 @@ const RRSS: any = inject("RRSS");
           classes="w-14 h-14 bg-gray-200 rounded-full pr-1 aspect-square"
           src="/assets/img/isotipo-luisandev.webp"
         />
-      </router-link>
+      </NuxtLink>
       <p class="mt-4 text-base sm:ml-4 sm:mt-0">
         {{ year }} —
         <a

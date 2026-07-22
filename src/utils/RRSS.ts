@@ -5,7 +5,7 @@
  */
 
 import { reactive } from "vue";
-import { RRSS } from "../Types/common/common";
+import type { RRSS } from "../Types/common/common";
 
 export default reactive<RRSS>({
   linkedin: "https://www.linkedin.com/in/luisandev",

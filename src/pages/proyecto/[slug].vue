@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, inject, onMounted } from "vue";
-import { useRoute, useRouter } from "vue-router";
 import Header from "@/components/Header.vue";
 import Footer from "@/components/Footer.vue";
 import SectionDecor from "@/components/SectionDecor.vue";
@@ -8,13 +7,14 @@ import { lang } from "@/lang/config";
 import { findProjectBySlug } from "@/utils/projects";
 import { projectSlug } from "@/utils/slug";
 
-const props = defineProps<{ slug?: string }>();
 const route = useRoute();
 const router = useRouter();
+const config = useRuntimeConfig();
+const siteUrl = config.public.siteUrl as string;
 const trans: any = inject("trans");
 
 const slug = computed(() =>
-  decodeURIComponent(String(props.slug || route.params.slug || ""))
+  decodeURIComponent(String(route.params.slug || ""))
 );
 
 const project = computed(() => findProjectBySlug(slug.value, lang.lang));
@@ -23,9 +23,75 @@ const transitionName = computed(() =>
   project.value ? `project-${projectSlug(project.value.image)}` : "project"
 );
 
+const pageUrl = computed(() => `${siteUrl}/proyecto/${slug.value}`);
+const pageImage = computed(() =>
+  project.value
+    ? `${siteUrl}/assets/img/projects/${project.value.image}`
+    : `${siteUrl}/assets/img/isotipo-luisandev.webp`
+);
+
+useSeoMeta({
+  title: () =>
+    project.value
+      ? `${project.value.name} — Luis Annunziato`
+      : "Proyecto — Luis Annunziato",
+  description: () =>
+    project.value?.description ||
+    "Caso de estudio del portafolio de Luis Annunziato.",
+  ogType: "article",
+  ogTitle: () =>
+    project.value
+      ? `${project.value.name} — Luis Annunziato`
+      : "Proyecto — Luis Annunziato",
+  ogDescription: () =>
+    project.value?.description ||
+    "Caso de estudio del portafolio de Luis Annunziato.",
+  ogUrl: pageUrl,
+  ogImage: pageImage,
+  twitterCard: "summary_large_image",
+  twitterTitle: () =>
+    project.value
+      ? `${project.value.name} — Luis Annunziato`
+      : "Proyecto — Luis Annunziato",
+  twitterDescription: () =>
+    project.value?.description ||
+    "Caso de estudio del portafolio de Luis Annunziato.",
+  twitterImage: pageImage,
+});
+
+useHead(() => ({
+  link: [{ rel: "canonical", href: pageUrl.value }],
+  script: project.value
+    ? [
+        {
+          key: "ld-project",
+          type: "application/ld+json",
+          innerHTML: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: project.value.name,
+            description: project.value.description,
+            image: pageImage.value,
+            dateCreated: project.value.year,
+            url: pageUrl.value,
+            author: {
+              "@type": "Person",
+              name: "Luis Annunziato",
+              url: siteUrl,
+            },
+            keywords: [
+              ...project.value.tecnologies.map((t) => t.category),
+              ...(project.value.tags || []),
+            ].join(", "),
+          }),
+        },
+      ]
+    : [],
+}));
+
 onMounted(() => {
   if (!project.value) {
-    router.replace({ name: "home", hash: "#projects" });
+    router.replace({ path: "/", hash: "#projects" });
   }
 });
 </script>
@@ -34,15 +100,15 @@ onMounted(() => {
   <div class="page-shell min-h-screen bg-personal-dark-blue-1 text-gray-200">
     <Header />
     <main v-if="project">
-      <section class="relative overflow-hidden">
+      <article class="relative overflow-hidden">
         <SectionDecor variant="a" />
         <div class="relative container mx-auto px-6 py-16 md:py-24">
-          <router-link
-            :to="{ name: 'home', hash: '#projects' }"
+          <NuxtLink
+            :to="{ path: '/', hash: '#projects' }"
             class="mb-10 inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-sky-300"
           >
             ← {{ trans("backToProjects") }}
-          </router-link>
+          </NuxtLink>
 
           <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <div>
@@ -126,7 +192,7 @@ onMounted(() => {
             </div>
           </div>
         </div>
-      </section>
+      </article>
     </main>
     <Footer />
   </div>

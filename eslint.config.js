@@ -7,6 +7,8 @@ export default tseslint.config(
   {
     ignores: [
       "dist/**",
+      ".nuxt/**",
+      ".output/**",
       "node_modules/**",
       "_pgbackup/**",
       "*.cjs",
