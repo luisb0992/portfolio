@@ -1,9 +1,18 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk&display=swap");
+:root {
+  --color-bg: #161e2d;
+  --color-surface: #1f2937;
+  --color-surface-2: #324259;
+  --color-accent: #0ea5e9;
+  --color-accent-strong: #0284c7;
+  --color-brand: #4733cc;
+  --color-text: #e5e7eb;
+  --color-muted: #9ca3af;
+  --font-sans: "Space Grotesk", sans-serif;
+}
 
 * {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-sans);
   font-optical-sizing: auto;
-  font-weight: 400;
   font-style: normal;
 }
 
@@ -11,18 +20,236 @@
 @tailwind components;
 @tailwind utilities;
 
-.gdend {
-  background: radial-gradient(ellipse at center, #797ee199 0%, transparent 70%);
-  background-color: rgba(0, 0, 0, 0);
-  background-position-x: 0%;
-  background-position-y: 0%;
-  background-repeat: repeat;
-  background-attachment: scroll;
-  background-image: radial-gradient(
-    rgba(121, 126, 225, 0.6) 0%,
-    transparent 70%
-  );
-  background-size: auto;
-  background-origin: padding-box;
-  background-clip: border-box;
+@layer components {
+  .filter-select {
+    @apply appearance-none cursor-pointer rounded-md border border-white/15 bg-personal-dark-gray-blue-1 px-3 py-2 text-sm text-gray-200 transition focus:border-sky-500 focus:outline-none;
+  }
+
+  .contact-btn {
+    @apply flex min-h-[4.5rem] flex-col items-center justify-center gap-2 rounded-xl px-5 py-5 text-center text-base font-semibold transition-colors duration-300;
+  }
+
+  .contact-btn__icon {
+    @apply text-xl leading-none;
+  }
+
+  .contact-btn__label {
+    @apply leading-snug;
+  }
+}
+
+/* View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  animation-name: vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.99);
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(14, 165, 233, 0.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(71, 51, 204, 0.22), transparent 50%),
+    var(--color-bg);
+}
+
+.section-atmosphere {
+  background:
+    radial-gradient(ellipse 70% 45% at 0% 0%, rgba(14, 165, 233, 0.1), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(71, 51, 204, 0.12), transparent 50%);
+}
+
+.section-atmosphere-alt {
+  background:
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(14, 165, 233, 0.08), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(71, 51, 204, 0.1), transparent 50%);
+}
+
+.section-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
+}
+
+.section-glow {
+  filter: blur(72px);
+  opacity: 0.4;
+}
+
+.section-glow--a {
+  background: rgba(14, 165, 233, 0.28);
+}
+
+.section-glow--b {
+  background: rgba(71, 51, 204, 0.32);
+}
+
+.section-orb {
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.section-title .word {
+  display: inline-block;
+  will-change: transform, opacity;
+  margin-right: 0.28em;
+}
+
+.section-title .word:last-child {
+  margin-right: 0;
+}
+
+.section-eyebrow,
+.section-title,
+.section-line,
+.section-subtitle {
+  opacity: 0;
+}
+
+.hero-glow {
+  filter: blur(80px);
+  opacity: 0.55;
+}
+
+.hero-glow--a {
+  background: rgba(14, 165, 233, 0.35);
+}
+
+.hero-glow--b {
+  background: rgba(71, 51, 204, 0.4);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
+.hero-title {
+  perspective: 700px;
+}
+
+.hero-title .word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.hero-title .char {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform-origin: 50% 100%;
+}
+
+.hero-role .word {
+  display: inline-block;
+  will-change: transform, opacity;
+  margin-right: 0.28em;
+}
+
+.hero-role .word:last-child {
+  margin-right: 0;
+}
+
+.hero-logo-ring {
+  animation: hero-ring-pulse 4.5s ease-in-out infinite;
+}
+
+.hero-orb {
+  will-change: transform, opacity;
+}
+
+@keyframes hero-ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* GSAP controla la opacidad inicial; fallback si JS falla */
+.hero-brand,
+.hero-title,
+.hero-role,
+.hero-about,
+.hero-cta,
+.hero-scroll,
+.hero-line,
+.hero-orb {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-stagger],
+  .hero-brand,
+  .hero-title,
+  .hero-role,
+  .hero-about,
+  .hero-cta,
+  .hero-scroll,
+  .hero-line,
+  .hero-orb,
+  .section-orb,
+  .section-eyebrow,
+  .section-title,
+  .section-line,
+  .section-subtitle {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-logo-ring {
+    animation: none;
+  }
 }

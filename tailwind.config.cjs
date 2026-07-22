@@ -105,7 +105,7 @@ module.exports = {
 				'rotate-scale-up': 'rotate-scale-up 0.7s linear both',
 			},
 			fontFamily: {
-				sans: ['Nunito', ...defaultTheme.fontFamily.sans],
+				sans: ['Space Grotesk', ...defaultTheme.fontFamily.sans],
 			},
 			backgroundImage: {
 				'workspace-1920': "url('/assets/img/header/workspace-1920.webp')",

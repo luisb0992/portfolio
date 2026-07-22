@@ -1,51 +1,41 @@
 /**
- * Archivo de configuración para los diferentes idiomas de la pp
+ * Archivo de configuración para los diferentes idiomas de la app
  *
  * @autor  Luis Annunziato: luisannunziato@gmail.com
  * @link https://luisan.dev
  */
 
-// -------------------------------
-// imports
-// -------------------------------
 import { reactive, Ref, ref, watch } from 'vue';
 import { Lang, Trans } from './../Types/lang/config';
 import localeES from './es/app';
 import localeUS from './us/app';
 
-// ---------------------------------------------------------------
-// objeto reactivo para identificar la configuración del idioma
-// ---------------------------------------------------------------
 export const lang: Lang = reactive({
-	lang: import.meta.env.VITE_LANG,
+	lang: import.meta.env.VITE_LANG || "es",
 });
 
-// ------------------------------------------------
-// objeto reactivo para almacenar las traducciones
-// -------------------------------------------------
 const data: Ref = ref([]);
 data.value = localeES;
 
-// watch
+const syncDocumentLang = (code: string | boolean | undefined) => {
+	if (typeof document === 'undefined') return;
+	document.documentElement.lang = code === 'us' ? 'en' : 'es';
+};
+
+syncDocumentLang(lang.lang);
+
 watch(
 	() => lang.lang,
-	async (newVal, oldVal) => {
-		if (newVal == 'es') {
-			data.value = localeES;
-		} else {
-			data.value = localeUS;
-		}
+	(newVal) => {
+		data.value = newVal == 'es' ? localeES : localeUS;
+		syncDocumentLang(newVal);
 	}
 );
 
-/**
- * Función translate de la app
- */
 const trans: Trans = reactive({
 	locale: (val: string) => {
 		return data.value[val] ?? val;
 	},
 });
 
-// exportar la función trans.locale
 export default trans.locale;

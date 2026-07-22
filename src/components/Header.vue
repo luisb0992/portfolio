@@ -1,141 +1,148 @@
 <script setup lang="ts">
-import { inject, Ref, ref } from "vue";
-import { lang } from "./../lang/config";
-import Logo from "/src/components/Logo.vue";
+import { inject, ref, type Ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { lang } from "@/lang/config";
+import Logo from "@/components/Logo.vue";
 
-// redes
 const RRSS: any = inject("RRSS");
 const trans: any = inject("trans");
-const es: Ref<boolean> = ref(true);
+const es: Ref<boolean> = ref(lang.lang !== "us");
+const router = useRouter();
+const route = useRoute();
 
-/**
- * Cambiar de lenguaje
- */
-const changeLanguaje: VoidFunction = () => {
+const changeLanguaje = () => {
   if (es.value) {
     es.value = false;
-    return (lang.lang = "us");
+    lang.lang = "us";
+    return;
   }
 
   es.value = true;
   lang.lang = "es";
 };
 
-/**
- * Moverse entre secciones
- */
-const toScroll: Function = (id: string) => {
+const toSection = async (id: string) => {
+  if (route.name !== "home") {
+    await router.push({ name: "home", hash: `#${id}` });
+    return;
+  }
+
   const section = document.getElementById(id);
-  const position = section ? section.offsetTop : 0;
-  window.scrollTo({ top: position, behavior: "smooth" });
+  if (!section) return;
+  section.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 </script>
 
 <template>
-  <header class="bg-personal-dark-blue-1 sticky top-0 z-[1]">
+  <header class="sticky top-0 z-50 border-b border-white/5 bg-personal-dark-blue-1/90 backdrop-blur-md">
     <div
-      class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center text-gray-200"
+      class="container mx-auto flex flex-wrap items-center p-5 text-gray-200 md:flex-row"
     >
       <nav
-        class="flex lg:w-2/5 flex-wrap items-center text-sm sm:text-base md:ml-auto py-2 justify-center sm:justify-start gap-3 sm:gap-0"
+        class="flex flex-wrap items-center justify-center gap-3 py-2 text-sm sm:justify-start sm:gap-0 sm:text-base md:ml-auto lg:w-2/5"
+        aria-label="Principal"
       >
-        <a
-          class="mr-5 hover:text-sky-300 transition-all duration-300"
-          href="javascript:void(0)"
-          @click="toScroll('home')"
+        <button
+          type="button"
+          class="mr-4 transition-colors duration-300 hover:text-sky-300 lg:mr-5"
+          @click="toSection('home')"
         >
           {{ trans("home") }}
-        </a>
-        <a
-          class="mr-5 hover:text-sky-300 transition-all duration-300"
-          href="javascript:void(0)"
-          @click="toScroll('whoiam')"
+        </button>
+        <button
+          type="button"
+          class="mr-4 transition-colors duration-300 hover:text-sky-300 lg:mr-5"
+          @click="toSection('experience')"
         >
-          {{ trans("whoiam") }}
-        </a>
-        <a
-          class="mr-5 hover:text-sky-300 transition-all duration-300"
-          href="javascript:void(0)"
-          @click="toScroll('projects')"
+          {{ trans("experience") }}
+        </button>
+        <button
+          type="button"
+          class="mr-4 transition-colors duration-300 hover:text-sky-300 lg:mr-5"
+          @click="toSection('projects')"
         >
           {{ trans("projects") }}
-        </a>
-        <a
-          class="hover:text-sky-300 transition-all duration-300"
-          href="javascript:void(0)"
-          @click="toScroll('skills')"
+        </button>
+        <button
+          type="button"
+          class="mr-4 transition-colors duration-300 hover:text-sky-300 lg:mr-5"
+          @click="toSection('skills')"
         >
           {{ trans("skills") }}
-        </a>
+        </button>
+        <button
+          type="button"
+          class="transition-colors duration-300 hover:text-sky-300"
+          @click="toSection('contact')"
+        >
+          {{ trans("contact") }}
+        </button>
       </nav>
-      <a
-        class="hidden sm:flex order-first lg:order-none lg:w-1/5 font-medium items-center text-gray-900 lg:items-center lg:justify-center mb-4 md:mb-0"
+
+      <router-link
+        :to="{ name: 'home', hash: '#home' }"
+        class="mb-4 order-first hidden items-center font-medium text-gray-900 sm:flex md:mb-0 lg:order-none lg:w-1/5 lg:justify-center"
+        aria-label="Inicio"
       >
         <Logo
           classes="w-12 h-12 bg-gray-200 rounded-full pr-1 aspect-square"
           src="/assets/img/isotipo-luisandev.webp"
         />
-      </a>
+      </router-link>
 
-      <div
-        class="lg:w-2/5 inline-flex justify-center lg:justify-end items-center"
-      >
+      <div class="inline-flex items-center justify-center lg:w-2/5 lg:justify-end">
         <a
           :href="RRSS.linkedin"
           target="_blank"
+          rel="noopener noreferrer"
           aria-label="Linkedin"
-          class="inline-flex items-center text-base bg-personal-dark-gray-blue-1 text-white hover:bg-gray-700 px-3 py-2 mt-4 md:mt-0 transition-all duration-300"
+          class="mt-4 inline-flex items-center bg-personal-dark-gray-blue-1 px-3 py-2 text-base text-white transition-colors duration-300 hover:bg-gray-700 md:mt-0"
         >
           <font-awesome-icon icon="fa-brands fa-linkedin-in" />
         </a>
         <a
           :href="RRSS.github"
           target="_blank"
+          rel="noopener noreferrer"
           aria-label="Github"
-          class="inline-flex items-center text-base bg-personal-dark-gray-blue-1 text-white hover:bg-gray-700 px-3 py-2 mt-4 md:mt-0 transition-all duration-300"
+          class="mt-4 inline-flex items-center bg-personal-dark-gray-blue-1 px-3 py-2 text-base text-white transition-colors duration-300 hover:bg-gray-700 md:mt-0"
         >
           <font-awesome-icon icon="fa-brands fa-github" />
         </a>
         <a
           :href="'mailto:' + RRSS.emailFour"
-          target="_blank"
           aria-label="Email"
-          class="inline-flex items-center text-base bg-personal-dark-gray-blue-1 text-white hover:bg-gray-700 px-3 py-2 mt-4 md:mt-0 transition-all duration-300"
+          class="mt-4 inline-flex items-center bg-personal-dark-gray-blue-1 px-3 py-2 text-base text-white transition-colors duration-300 hover:bg-gray-700 md:mt-0"
         >
           <font-awesome-icon icon="fa-solid fa-envelope" />
         </a>
         <a
           :href="RRSS.whatsapp"
           target="_blank"
+          rel="noopener noreferrer"
           aria-label="Whatsapp"
-          class="inline-flex items-center text-base bg-personal-dark-gray-blue-1 text-white hover:bg-gray-700 px-3 py-2 mt-4 md:mt-0 transition-all duration-300"
+          class="mt-4 inline-flex items-center bg-personal-dark-gray-blue-1 px-3 py-2 text-base text-white transition-colors duration-300 hover:bg-gray-700 md:mt-0"
         >
           <font-awesome-icon icon="fa-brands fa-whatsapp" />
         </a>
-        <div class="border-r mx-2 border-gray-600 mt-4 lg:mt-0">&nbsp;</div>
+        <div class="mx-2 mt-4 border-r border-gray-600 lg:mt-0">&nbsp;</div>
         <button
-          class="inline-flex items-center bg-personal-dark-gray-blue-1 border-0 py-1 px-3 text-base mt-4 md:mt-0 transition-all duration-300"
-          :class="
-            es
-              ? 'bg-gray-600 text-white hover:bg-gray-700'
-              : 'hover:bg-gray-700'
-          "
-          @click="changeLanguaje()"
+          type="button"
+          class="mt-4 inline-flex items-center border-0 bg-personal-dark-gray-blue-1 px-3 py-1 text-base transition-colors duration-300 md:mt-0"
+          :class="es ? 'bg-gray-600 text-white hover:bg-gray-700' : 'hover:bg-gray-700'"
           :disabled="es"
+          @click="changeLanguaje()"
         >
-          <span> {{ trans("spanish") }} </span>
+          <span>{{ trans("spanish") }}</span>
         </button>
         <button
-          class="inline-flex items-center bg-personal-dark-gray-blue-1 border-0 py-1 px-3 text-base mt-4 md:mt-0 transition-all duration-300"
-          :class="
-            !es
-              ? 'bg-gray-600 text-white hover:bg-gray-700'
-              : 'hover:bg-gray-700'
-          "
-          @click="changeLanguaje()"
+          type="button"
+          class="mt-4 inline-flex items-center border-0 bg-personal-dark-gray-blue-1 px-3 py-1 text-base transition-colors duration-300 md:mt-0"
+          :class="!es ? 'bg-gray-600 text-white hover:bg-gray-700' : 'hover:bg-gray-700'"
           :disabled="!es"
+          @click="changeLanguaje()"
         >
-          <span> {{ trans("english") }} </span>
+          <span>{{ trans("english") }}</span>
         </button>
       </div>
     </div>

@@ -1,0 +1,7 @@
+dist
+node_modules
+_pgbackup
+package-lock.json
+*.webp
+*.png
+*.ico

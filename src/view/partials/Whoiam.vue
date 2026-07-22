@@ -1,82 +1,136 @@
 <script setup lang="ts">
-import { inject } from "vue";
+import { inject, ref } from "vue";
+import { useRouter } from "vue-router";
+import { useHeroShowcase } from "@/composables/useHeroShowcase";
 
 const links: any = inject("links");
 const RRSS: any = inject("RRSS");
 const trans: any = inject("trans");
+const router = useRouter();
+
+const heroRoot = ref<HTMLElement | null>(null);
+useHeroShowcase(heroRoot);
+
+const goTo = (hash: string) => {
+  router.push({ name: "home", hash });
+};
 </script>
+
 <template>
   <section
-    class="flex items-center justify-center py-20 md:py-0 bg-personal-dark-blue-1 md:h-screen px-8 md:px-0 relative"
-    id="whoiam"
+    id="home"
+    ref="heroRoot"
+    class="hero relative flex min-h-screen items-center justify-center overflow-hidden bg-personal-dark-blue-1 px-6 py-28 md:px-10"
   >
-    <div
-      class="absolute top-0 -mt-40 sm:-mt-64 gdend py-40 w-full sm:w-1/3 opacity-60"
-    >
-      &nbsp;
+    <div class="hero-atmosphere pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="hero-glow hero-glow--a absolute -left-24 top-10 h-[28rem] w-[28rem] rounded-full"></div>
+      <div class="hero-glow hero-glow--b absolute -right-16 bottom-0 h-[26rem] w-[26rem] rounded-full"></div>
+      <div class="hero-grid absolute inset-0"></div>
+
+      <span class="hero-orb hero-orb--1 absolute left-[12%] top-[22%] h-3 w-3 rounded-full bg-sky-400/70"></span>
+      <span class="hero-orb hero-orb--2 absolute right-[18%] top-[30%] h-2 w-2 rounded-full bg-indigo-300/60"></span>
+      <span class="hero-orb hero-orb--3 absolute bottom-[24%] left-[22%] h-2.5 w-2.5 rounded-full border border-sky-300/50"></span>
+      <span
+        class="hero-orb hero-orb--1 absolute right-[12%] bottom-[28%] h-16 w-16 rounded-full border border-white/10"
+      ></span>
+      <span
+        class="hero-orb hero-orb--2 absolute left-[8%] bottom-[18%] h-24 w-24 rounded-full border border-sky-500/15"
+      ></span>
     </div>
-    <div class="container md:px-5 mx-auto">
-      <div class="flex flex-col md:flex-row w-full gap-20 items-center">
-        <div class="max-w-7xl mx-auto">
-          <h1
-            class="text-center text-4xl sm:text-7xl lg:text-9xl mb-2 text-transparent bg-clip-text bg-gradient-to-r from-sky-600 from-40% to-personal-gray-1 font-bold leading-tight uppercase"
-          >
-            {{ trans("ing") }}
-            {{ trans("fullName") }}
-          </h1>
-          <article class="mt-5">
-            <p
-              class="text-2xl text-center font-bold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-600 from-40% to-personal-gray-1"
-            >
-              {{ trans("iamdeveloper") }}
-            </p>
-          </article>
-          <article class="mt-5 max-w-6xl mx-auto">
-            <p
-              class="leading-normal text-gray-400 text-center font-normal text-xl"
-            >
-              <span>{{ trans("aboutMe") }}</span>
-            </p>
-          </article>
-          <article
-            class="flex justify-center mt-7 gap-2 flex-col md:flex-row animate-fade-in-down"
-          >
-            <a
-              :href="links.cv"
-              target="_blank"
-              aria-label="Download cv"
-              class="px-5 py-3 rounded transition-all duration-300 inline-flex items-center focus:outline-none font-semibold text-gray-100 text-lg bg-sky-600 hover:bg-sky-700 gap-2 justify-center"
-            >
-              <font-awesome-icon icon="fa-solid fa-file-lines" />
-              {{ trans("downloadCV") }}
-            </a>
-            <a
-              :href="RRSS.linkedin"
-              target="_blank"
-              aria-label="Linkedin Account"
-              class="px-5 py-3 rounded transition-all duration-300 inline-flex items-center focus:outline-none text-lg font-medium text-gray-200 bg-personal-dark-gray-blue-1 shadow-2xl hover:bg-gray-700 gap-2 justify-center"
-            >
-              <font-awesome-icon icon="fa-brands fa-linkedin-in" />
-              Linkedin
-            </a>
-            <a
-              :href="RRSS.github"
-              target="_blank"
-              aria-label="Github Account"
-              class="px-5 py-3 rounded transition-all duration-300 inline-flex items-center focus:outline-none text-lg font-medium text-gray-200 bg-personal-dark-gray-blue-1 shadow-2xl hover:bg-gray-700 gap-2 justify-center"
-            >
-              <font-awesome-icon icon="fa-brands fa-github" />
-              GitHub
-            </a>
-          </article>
-          <article class="flex justify-center mt-7">
-            <font-awesome-icon
-              icon="fa-solid fa-arrow-down motion-safe:animate-bounce"
-              class="text-gray-400"
-            />
-          </article>
+
+    <div class="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+      <div class="hero-brand mb-6 flex flex-col items-center gap-4">
+        <div class="hero-logo-wrap relative">
+          <span class="hero-logo-ring absolute inset-[-10px] rounded-full border border-sky-400/30"></span>
+          <img
+            src="/assets/img/isotipo-luisandev.webp"
+            alt="LuisAnDev"
+            width="96"
+            height="96"
+            class="relative h-20 w-20 rounded-full bg-gray-100 object-contain p-1.5 md:h-24 md:w-24"
+          />
         </div>
+        <p class="text-sm font-semibold tracking-[0.35em] text-sky-300/90 uppercase">
+          {{ trans("luisandev") }}
+        </p>
+        <span class="hero-line mt-1 h-px w-16 bg-gradient-to-r from-transparent via-sky-400 to-transparent"></span>
       </div>
+
+      <h1
+        class="hero-title max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl"
+      >
+        {{ trans("fullName") }}
+      </h1>
+
+      <p class="hero-role mt-5 text-lg font-medium text-sky-300 sm:text-xl md:text-2xl">
+        {{ trans("heroRole") }}
+      </p>
+
+      <p class="hero-about mx-auto mt-6 max-w-2xl text-base leading-relaxed text-gray-400 sm:text-lg">
+        {{ trans("heroLead") }}
+      </p>
+
+      <div class="hero-cta mt-6 flex flex-wrap items-center justify-center gap-2">
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-600/15 px-3 py-1.5 text-xs font-semibold tracking-wide text-sky-200 uppercase"
+        >
+          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400" aria-hidden="true"></span>
+          {{ trans("availableRemote") }}
+        </span>
+        <span class="text-sm text-gray-400">{{ trans("openToRoles") }}</span>
+      </div>
+
+      <div class="mt-10 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
+        <a
+          href="#contact"
+          class="hero-cta hero-cta--magnetic inline-flex w-full items-center justify-center gap-2 rounded-md bg-sky-600 px-7 py-3.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-sky-500 sm:w-auto"
+          @click.prevent="goTo('#contact')"
+        >
+          <font-awesome-icon icon="fa-solid fa-envelope" />
+          {{ trans("contactme") }}
+        </a>
+        <a
+          :href="links.cv"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hero-cta hero-cta--magnetic inline-flex w-full items-center justify-center gap-2 rounded-md border border-gray-600 bg-transparent px-7 py-3.5 text-base font-medium text-gray-100 transition-colors duration-300 hover:border-sky-400 hover:text-white sm:w-auto"
+        >
+          <font-awesome-icon icon="fa-solid fa-file-lines" />
+          {{ trans("downloadCV") }}
+        </a>
+      </div>
+
+      <div class="hero-cta mt-8 flex items-center gap-5 text-sm text-gray-400">
+        <a
+          :href="RRSS.linkedin"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-sky-300"
+          aria-label="LinkedIn"
+        >
+          LinkedIn
+        </a>
+        <span class="h-1 w-1 rounded-full bg-gray-600" aria-hidden="true"></span>
+        <a
+          :href="RRSS.github"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-sky-300"
+          aria-label="GitHub"
+        >
+          GitHub
+        </a>
+      </div>
+
+      <a
+        href="#projects"
+        class="hero-scroll mt-14 inline-flex flex-col items-center gap-2 text-gray-500 transition-colors hover:text-gray-300"
+        aria-label="Ver proyectos"
+        @click.prevent="goTo('#projects')"
+      >
+        <span class="text-xs tracking-[0.2em] uppercase">{{ trans("projects") }}</span>
+        <font-awesome-icon icon="fa-solid fa-arrow-down" aria-hidden="true" />
+      </a>
     </div>
   </section>
 </template>

@@ -1,4 +1,3 @@
-// tecnologies
 export type Tecnology = {
 	id?: number;
 	category: string;
@@ -9,10 +8,11 @@ export type Project = {
 	id?: number;
 	name: string;
 	description: string;
-	url: string;
-	repo?: string;
+	url: string | null;
+	repo?: string | null;
 	image: string;
 	tecnologies: Tecnology[];
 	year: string;
-	category: string;
+	category?: string;
+	tags?: string[];
 };
