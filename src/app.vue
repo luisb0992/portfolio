@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl as string;
-const ogImage = `${siteUrl}/assets/img/isotipo-luisandev.webp`;
+const ogImage = `${siteUrl}/assets/img/og-cover.webp`;
 
 useSeoMeta({
   ogType: "website",
@@ -12,7 +12,9 @@ useSeoMeta({
     "Ingeniero en Informática con +10 años de experiencia. Portafolio de proyectos web, CRM, eCommerce y soluciones a medida.",
   ogUrl: siteUrl,
   ogImage,
-  twitterCard: "summary",
+  ogImageWidth: "1200",
+  ogImageHeight: "630",
+  twitterCard: "summary_large_image",
   twitterTitle: "Luis Annunziato — Full Stack Developer",
   twitterDescription:
     "Ingeniero en Informática con +10 años de experiencia. Portafolio de proyectos web y software.",
@@ -51,6 +53,12 @@ useHead({
 </script>
 
 <template>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-sky-600 focus:px-4 focus:py-2 focus:text-white"
+  >
+    Saltar al contenido
+  </a>
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>

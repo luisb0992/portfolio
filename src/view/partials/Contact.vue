@@ -15,7 +15,7 @@ useSectionShowcase(sectionRoot, { magnetic: ".contact-btn" });
   <section
     id="contact"
     ref="sectionRoot"
-    class="relative overflow-hidden bg-personal-dark-blue-1 text-gray-200"
+    class="site-section relative overflow-hidden text-gray-200"
   >
     <SectionDecor variant="a" />
 

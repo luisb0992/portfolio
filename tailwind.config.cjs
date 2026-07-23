@@ -9,17 +9,26 @@ module.exports = {
 				'logo-dark-blue-200': '#2b024e',
 				'logo-dark-blue-500': '#002864',
 				'logo-light-blue': '#0498f4',
-				'logo-light-blue-200': '#0498f4',
+				'logo-light-blue-200': '#38b6f7',
 				'logo-light-blue-500': '#5b7dcf',
 				'personal-brown-1': '#393237',
 				'personal-brown-2': '#2b262a',
 				'personal-gray-1': '#4733cc',
 				'personal-gray-2': '#533BED',
 				'personal-gray-3': '#261B6E',
-				'personal-dark-blue-1': '#161e2d',
-				'personal-light-blue-1': '#7dd2fc',
-				'personal-dark-gray-blue-1': '#1f2937',
-				'personal-dark-gray-blue-2': '#324259',
+				/* Variables CSS → permiten tema claro/oscuro */
+				'personal-dark-blue-1': 'var(--color-bg)',
+				'personal-light-blue-1': 'var(--color-accent-soft)',
+				'personal-dark-gray-blue-1': 'var(--color-surface)',
+				'personal-dark-gray-blue-2': 'var(--color-surface-2)',
+				sky: {
+					200: '#bae6fd',
+					300: '#7dd3fc',
+					400: '#38b6f7',
+					500: '#0498f4',
+					600: '#0378c7',
+					700: '#0369a1',
+				},
 			},
 			keyframes: {
 				'fade-in-down': {
@@ -105,10 +114,11 @@ module.exports = {
 				'rotate-scale-up': 'rotate-scale-up 0.7s linear both',
 			},
 			fontFamily: {
-				sans: ['Space Grotesk', ...defaultTheme.fontFamily.sans],
-			},
-			backgroundImage: {
-				'workspace-1920': "url('/assets/img/header/workspace-1920.webp')",
+				sans: [
+					'"Space Grotesk Variable"',
+					'Space Grotesk',
+					...defaultTheme.fontFamily.sans,
+				],
 			},
 		},
 	},

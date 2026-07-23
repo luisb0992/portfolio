@@ -828,6 +828,76 @@
           "servicios",
           "hogar"
         ]
+      },
+      {
+        "name": "Fiduprevisora",
+        "description": "Development and evolution of Fiduprevisora S.A.'s digital platform (LinkTIC): Laravel architecture, Docker containers, CI/CD pipelines, and AWS deployment for secure, scalable environments.",
+        "image": "fiduprevisora.webp",
+        "url": "https://fidu-dev.linktic.com/",
+        "repo": "#",
+        "year": "2026",
+        "tecnologies": [
+          {
+            "category": "Laravel",
+            "clase": "danger"
+          },
+          {
+            "category": "Docker",
+            "clase": "info"
+          },
+          {
+            "category": "CI/CD",
+            "clase": "success"
+          },
+          {
+            "category": "AWS",
+            "clase": "warning"
+          }
+        ],
+        "tags": [
+          "fiduciaria",
+          "fintech",
+          "cloud",
+          "devops",
+          "platform"
+        ]
+      },
+      {
+        "name": "Klaims",
+        "description": "KLAIMS.com web platform that connects people after an accident with specialized lawyers and clinics: case review forms, contact flows, and a conversion-focused experience built for trust.",
+        "image": "klaims.webp",
+        "url": "https://klaims.com/",
+        "repo": "#",
+        "year": "2026",
+        "tecnologies": [
+          {
+            "category": "Laravel",
+            "clase": "danger"
+          },
+          {
+            "category": "Vue",
+            "clase": "success"
+          },
+          {
+            "category": "Docker",
+            "clase": "info"
+          },
+          {
+            "category": "AWS",
+            "clase": "warning"
+          },
+          {
+            "category": "CI/CD",
+            "clase": "success"
+          }
+        ],
+        "tags": [
+          "legal",
+          "leads",
+          "compensation",
+          "landing",
+          "platform"
+        ]
       }
     ]
   }

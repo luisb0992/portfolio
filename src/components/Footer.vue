@@ -1,73 +1,149 @@
 <script setup lang="ts">
 import { inject, ref, type Ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import Logo from "@/components/Logo.vue";
 
 const year: Ref<number> = ref(new Date().getFullYear());
 const RRSS: any = inject("RRSS");
+const trans: any = inject("trans");
+const router = useRouter();
+const route = useRoute();
+const { scrollTo } = useSmoothScroll();
+
+const footerNav = [
+  { id: "home", key: "home" },
+  { id: "experience", key: "experience" },
+  { id: "projects", key: "projects" },
+  { id: "skills", key: "skills" },
+  { id: "contact", key: "contact" },
+] as const;
+
+const toSection = async (id: string) => {
+  if (route.path !== "/") {
+    await router.push({ path: "/", hash: `#${id}` });
+    return;
+  }
+  scrollTo(`#${id}`, { offset: -88, duration: 1.35 });
+};
 </script>
 
 <template>
-  <footer class="relative overflow-hidden border-t border-white/5 bg-personal-dark-gray-blue-1 text-gray-200">
-    <div
-      class="pointer-events-none absolute inset-0 opacity-40"
-      aria-hidden="true"
-      style="
-        background:
-          radial-gradient(ellipse 50% 80% at 0% 100%, rgba(14, 165, 233, 0.12), transparent 55%),
-          radial-gradient(ellipse 40% 70% at 100% 0%, rgba(71, 51, 204, 0.1), transparent 50%);
-      "
-    ></div>
-    <div class="relative container mx-auto flex flex-col items-center px-5 py-12 sm:flex-row">
-      <NuxtLink
-        :to="{ path: '/', hash: '#home' }"
-        class="flex items-center justify-center font-medium md:justify-start"
-        aria-label="Inicio"
+  <footer class="site-footer">
+    <div class="site-footer__glow" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
+      <div
+        class="flex flex-col gap-10 pb-10 md:flex-row md:items-start md:justify-between"
       >
-        <Logo
-          classes="w-14 h-14 bg-gray-200 rounded-full pr-1 aspect-square"
-          src="/assets/img/isotipo-luisandev.webp"
-        />
-      </NuxtLink>
-      <p class="mt-4 text-base sm:ml-4 sm:mt-0">
-        {{ year }} —
-        <a
-          :href="RRSS.linkedin"
-          rel="noopener noreferrer"
-          class="ml-1 transition-colors hover:text-sky-300"
-          target="_blank"
-          aria-label="Linkedin Account"
+        <div class="max-w-sm">
+          <NuxtLink
+            :to="{ path: '/', hash: '#home' }"
+            class="inline-flex items-center gap-3"
+            aria-label="Inicio"
+          >
+            <Logo
+              classes="h-11 w-11 rounded-full bg-white/90 object-contain p-0.5"
+              src="/assets/img/isotipo-luisandev.webp"
+            />
+            <div class="text-left">
+              <p class="text-sm font-semibold tracking-wide text-white">
+                LuisAnDev
+              </p>
+              <p class="text-xs text-gray-400">Full Stack Developer</p>
+            </div>
+          </NuxtLink>
+          <p class="mt-4 text-sm leading-relaxed text-gray-400">
+            {{ trans("contactCopy") }}
+          </p>
+        </div>
+
+        <nav class="site-footer__nav" aria-label="Footer">
+          <p class="site-footer__label">{{ trans("navigate") }}</p>
+          <div class="mt-3 flex flex-col gap-2">
+            <button
+              v-for="item in footerNav"
+              :key="item.id"
+              type="button"
+              class="site-footer__link"
+              @click="toSection(item.id)"
+            >
+              {{ trans(item.key) }}
+            </button>
+          </div>
+        </nav>
+
+        <div>
+          <p class="site-footer__label">{{ trans("contact") }}</p>
+          <div class="mt-3 flex flex-col gap-2 text-sm">
+            <a
+              :href="'mailto:' + RRSS.emailFour"
+              class="site-footer__link"
+            >
+              {{ RRSS.emailFour }}
+            </a>
+            <div class="mt-2 flex items-center gap-2">
+              <a
+                :href="RRSS.linkedin"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                class="site-footer__social"
+              >
+                <font-awesome-icon icon="fa-brands fa-linkedin-in" />
+              </a>
+              <a
+                :href="RRSS.github"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                class="site-footer__social"
+              >
+                <font-awesome-icon icon="fa-brands fa-github" />
+              </a>
+              <a
+                :href="RRSS.instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                class="site-footer__social"
+              >
+                <font-awesome-icon icon="fa-brands fa-instagram" />
+              </a>
+              <a
+                :href="RRSS.whatsapp"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                class="site-footer__social"
+              >
+                <font-awesome-icon icon="fa-brands fa-whatsapp" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col items-start justify-between gap-3 pt-6 text-sm text-gray-500 sm:flex-row sm:items-center"
+      >
+        <p>
+          © {{ year }}
+          <a
+            :href="RRSS.linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ml-1 text-gray-300 transition-colors hover:text-logo-light-blue"
+          >
+            @luisandev
+          </a>
+        </p>
+        <button
+          type="button"
+          class="text-xs font-medium tracking-[0.18em] text-gray-400 uppercase transition-colors hover:text-white"
+          @click="toSection('home')"
         >
-          @luisandev
-        </a>
-      </p>
-      <div class="mt-4 inline-flex justify-center gap-1 sm:ml-auto sm:mt-0 sm:justify-start">
-        <a
-          :href="RRSS.github"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Github"
-          class="rounded-md px-3 py-2 text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
-        >
-          GitHub
-        </a>
-        <a
-          :href="RRSS.linkedin"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Linkedin"
-          class="rounded-md px-3 py-2 text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
-        >
-          LinkedIn
-        </a>
-        <a
-          :href="RRSS.instagram"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-          class="rounded-md px-3 py-2 text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
-        >
-          Instagram
-        </a>
+          {{ trans("home") }} ↑
+        </button>
       </div>
     </div>
   </footer>

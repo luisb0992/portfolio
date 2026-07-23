@@ -36,6 +36,7 @@ const data: Record<string, string> = {
 	aboutMe: 'Computer Science Engineer with over 10 years of experience as a Full Stack Web Developer and technical lead. Specialized in the design, development, and implementation of robust and scalable applications, including CRMs, eCommerce platforms and marketplaces, eLearning systems, streaming and social media, as well as solutions with digital signatures, blogs, and optimized landing pages.',
 	phrase: '“Programming is an obstacle course. The art of programming is the art of organizing and mastering complexity.”',
 	home: 'Home',
+	navigate: 'Navigate',
 	skills: 'Skills',
 	experience: 'Experience',
 	whoiam: 'Who I am',
@@ -124,6 +125,8 @@ const data: Record<string, string> = {
 	viewCase: 'View case',
 	backToProjects: 'Back to projects',
 	highlights: 'Highlights',
+	themeLight: 'Light mode',
+	themeDark: 'Dark mode',
 };
 
 export default data;

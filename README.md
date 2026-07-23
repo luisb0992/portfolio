@@ -6,7 +6,7 @@ Portfolio personal de Luis Annunziato (Full Stack Developer), con Nuxt 3 (SSR/SS
 
 - Nuxt 3 + Vue 3 + TypeScript
 - Tailwind CSS 3
-- GSAP + SplitType
+- GSAP + SplitType + Lenis (smooth scroll)
 - `@nuxtjs/sitemap` (SEO)
 - Font Awesome
 

@@ -16,7 +16,7 @@ export const experienceItems: ExperienceItem[] = [
     periodKey: "exp_linktic_period",
     descriptionKey: "exp_linktic_desc",
     current: true,
-    stack: ["Laravel", "PHP", "API REST", "MySQL"],
+    stack: ["Laravel", "Docker", "CI/CD", "AWS"],
   },
   {
     id: "grupo-market",

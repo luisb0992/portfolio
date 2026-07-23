@@ -3,11 +3,20 @@ import esProjects from "./src/API/DB/ES/es.json";
 
 const siteUrl = "https://luisan.dev";
 
-const projectRoutes = (
+const projects = (
   esProjects as { es: { proyectos: Array<{ image: string; year: string }> } }
-).es.proyectos.map(
+).es.proyectos;
+
+const projectRoutes = projects.map(
   (project) => `/proyecto/${projectSlug(project.image, project.year)}`
 );
+
+const securityHeaders = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+};
 
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
@@ -20,7 +29,15 @@ export default defineNuxtConfig({
     strict: true,
     typeCheck: false,
   },
-  css: ["~/assets/css/tailwind.css"],
+  experimental: {
+    viewTransition: true,
+  },
+  css: [
+    "@fortawesome/fontawesome-svg-core/styles.css",
+    "@fontsource-variable/space-grotesk/index.css",
+    "lenis/dist/lenis.css",
+    "~/assets/css/tailwind.css",
+  ],
   modules: ["@nuxtjs/sitemap"],
   site: {
     url: siteUrl,
@@ -40,7 +57,7 @@ export default defineNuxtConfig({
       title: "Luis Annunziato — Full Stack Developer",
       titleTemplate: "%s",
       meta: [
-        { name: "theme-color", content: "#161e2d" },
+        { name: "theme-color", content: "#19022d" },
         { name: "author", content: "Luis Annunziato" },
         { name: "robots", content: "index, follow" },
         {
@@ -50,7 +67,6 @@ export default defineNuxtConfig({
         },
       ],
       link: [
-        { rel: "canonical", href: siteUrl },
         { rel: "icon", href: "/assets/img/favicon/favicon.ico", sizes: "any" },
         {
           rel: "icon",
@@ -68,21 +84,20 @@ export default defineNuxtConfig({
           rel: "apple-touch-icon",
           href: "/assets/img/favicon/apple-touch-icon.png",
         },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      ],
+      script: [
         {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossorigin: "",
-        },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap",
+          key: "boot",
+          innerHTML:
+            '(function(){try{var d=document.documentElement;var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;d.classList.add(r?"motion-reduce":"js-motion");var t=localStorage.getItem("luisandev-theme");if(t!=="light"&&t!=="dark")t="dark";d.classList.add(t==="light"?"theme-light":"theme-dark");d.style.colorScheme=t;}catch(e){document.documentElement.classList.add("js-motion","theme-dark");}})();',
+          tagPosition: "head",
         },
       ],
     },
     pageTransition: false,
   },
   routeRules: {
+    "/**": { headers: securityHeaders },
     "/": { prerender: true },
     "/proyecto/**": { prerender: true },
     "/sitemap.xml": { prerender: true },
@@ -96,9 +111,22 @@ export default defineNuxtConfig({
   sitemap: {
     zeroRuntime: true,
     defaults: {
-      changefreq: "monthly",
+      changefreq: "monthly" as const,
       priority: 0.7,
     },
+    urls: [
+      {
+        loc: "/",
+        changefreq: "weekly",
+        priority: 1,
+      },
+      ...projects.map((project) => ({
+        loc: `/proyecto/${projectSlug(project.image, project.year)}`,
+        changefreq: "monthly" as const,
+        priority: 0.7,
+        lastmod: `${project.year}-01-01`,
+      })),
+    ],
   },
   postcss: {
     plugins: {

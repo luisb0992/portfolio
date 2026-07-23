@@ -828,6 +828,76 @@
           "servicios",
           "hogar"
         ]
+      },
+      {
+        "name": "Fiduprevisora",
+        "description": "Desarrollo y evolución de la plataforma digital de Fiduprevisora S.A. (LinkTIC): arquitectura con Laravel, contenedores Docker, pipelines CI/CD y despliegue en AWS para entornos seguros y escalables.",
+        "image": "fiduprevisora.webp",
+        "url": "https://fidu-dev.linktic.com/",
+        "repo": "#",
+        "year": "2026",
+        "tecnologies": [
+          {
+            "category": "Laravel",
+            "clase": "danger"
+          },
+          {
+            "category": "Docker",
+            "clase": "info"
+          },
+          {
+            "category": "CI/CD",
+            "clase": "success"
+          },
+          {
+            "category": "AWS",
+            "clase": "warning"
+          }
+        ],
+        "tags": [
+          "fiduciaria",
+          "fintech",
+          "cloud",
+          "devops",
+          "plataforma"
+        ]
+      },
+      {
+        "name": "Klaims",
+        "description": "Plataforma web de KLAIMS.com para conectar a personas tras un accidente con abogados y clínicas especializadas: formularios de evaluación, flujos de contacto y experiencia enfocada en conversión y confianza.",
+        "image": "klaims.webp",
+        "url": "https://klaims.com/",
+        "repo": "#",
+        "year": "2026",
+        "tecnologies": [
+          {
+            "category": "Laravel",
+            "clase": "danger"
+          },
+          {
+            "category": "Vue",
+            "clase": "success"
+          },
+          {
+            "category": "Docker",
+            "clase": "info"
+          },
+          {
+            "category": "AWS",
+            "clase": "warning"
+          },
+          {
+            "category": "CI/CD",
+            "clase": "success"
+          }
+        ],
+        "tags": [
+          "legal",
+          "leads",
+          "compensacion",
+          "landing",
+          "plataforma"
+        ]
       }
     ]
   }

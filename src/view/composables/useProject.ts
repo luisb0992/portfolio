@@ -1,4 +1,4 @@
-import { watch, onMounted, ref, computed, type Ref, type ComputedRef } from "vue";
+import { watch, ref, computed, type Ref, type ComputedRef } from "vue";
 import { lang } from "@/lang/config";
 import {
   technologies,
@@ -17,7 +17,6 @@ const sortByYearDesc = (projects: Project[]): Project[] =>
 
 export default function useProject() {
   const years: number[] = yearsExperience("2016");
-  const proyectsOrdered: Ref<Project[]> = ref([]);
   const showMoreProjects: Ref<boolean> = ref(false);
   const tecSelected: Ref<number | string> = ref(0);
   const yearSelected: Ref<number | string> = ref(0);
@@ -29,7 +28,7 @@ export default function useProject() {
   const getOriginalProjects = (): Project[] =>
     sortByYearDesc(getProjectsByLang(lang.lang));
 
-  const applyFilters = (limit = false): void => {
+  const applyFilters = (limit = false): Project[] => {
     let projects = getOriginalProjects();
 
     if (tecSelected.value != 0) {
@@ -47,38 +46,40 @@ export default function useProject() {
       );
     }
 
-    if (limit && isThereFilter.value && projects.length > PROJECT_LIMIT) {
+    if (limit && tecSelected.value == 0 && yearSelected.value == 0 && projects.length > PROJECT_LIMIT) {
       showMoreProjects.value = true;
-      proyectsOrdered.value = projects.slice(0, PROJECT_LIMIT);
-      return;
+      return projects.slice(0, PROJECT_LIMIT);
     }
 
     if (!limit) {
       showMoreProjects.value = false;
     }
 
-    proyectsOrdered.value = projects;
+    return projects;
   };
 
+  // Carga síncrona para SSR/prerender (antes solo en onMounted = grid vacío)
+  const proyectsOrdered: Ref<Project[]> = ref(applyFilters(true));
+
   const loadProyects = (): void => {
-    applyFilters(true);
+    proyectsOrdered.value = applyFilters(true);
   };
 
   const filterForTechnologie = (): void => {
-    applyFilters(isThereFilter.value);
+    proyectsOrdered.value = applyFilters(isThereFilter.value);
   };
 
   const filterForYear = (): void => {
-    applyFilters(isThereFilter.value);
+    proyectsOrdered.value = applyFilters(isThereFilter.value);
   };
 
   const showMoreOrLessProjects = (): void => {
     if (showMoreProjects.value) {
-      applyFilters(false);
+      proyectsOrdered.value = applyFilters(false);
       return;
     }
 
-    applyFilters(true);
+    proyectsOrdered.value = applyFilters(true);
   };
 
   watch(
@@ -87,10 +88,6 @@ export default function useProject() {
       loadProyects();
     }
   );
-
-  onMounted(() => {
-    loadProyects();
-  });
 
   return {
     proyectsOrdered,

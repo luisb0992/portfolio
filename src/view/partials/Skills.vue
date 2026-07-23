@@ -98,7 +98,7 @@ const skillGroups = [
   <section
     id="skills"
     ref="sectionRoot"
-    class="relative overflow-hidden bg-personal-dark-blue-1"
+    class="site-section relative overflow-hidden"
   >
     <SectionDecor variant="b" />
 

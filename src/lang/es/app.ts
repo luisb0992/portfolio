@@ -36,6 +36,7 @@ const data: Record<string, string> = {
 	techLead: 'Liderazgo técnico',
 	phrase: '“La programación es una carrera de obstáculos. El arte de programar es el arte de organizar y dominar la complejidad.”',
 	home: 'Inicio',
+	navigate: 'Navegar',
 	skills: 'Habilidades',
 	experience: 'Experiencia',
 	whoiam: 'Quien soy',
@@ -124,6 +125,8 @@ const data: Record<string, string> = {
 	viewCase: 'Ver caso',
 	backToProjects: 'Volver a proyectos',
 	highlights: 'Destacados',
+	themeLight: 'Modo claro',
+	themeDark: 'Modo oscuro',
 };
 
 export default data;

@@ -1,19 +1,27 @@
 <script setup lang="ts">
 import { inject, ref } from "vue";
-import { useRouter } from "vue-router";
 import { useHeroShowcase } from "@/composables/useHeroShowcase";
 
 const links: any = inject("links");
 const RRSS: any = inject("RRSS");
 const trans: any = inject("trans");
+const route = useRoute();
 const router = useRouter();
+const { scrollTo } = useSmoothScroll();
 
 const heroRoot = ref<HTMLElement | null>(null);
 useHeroShowcase(heroRoot);
 const brandLogo = "/assets/img/isotipo-luisandev.webp";
 
-const goTo = (hash: string) => {
-  router.push({ path: "/", hash });
+const goTo = async (hash: string) => {
+  if (route.path !== "/") {
+    await router.push({ path: "/", hash });
+    return;
+  }
+  scrollTo(hash.startsWith("#") ? hash : `#${hash}`, {
+    offset: -88,
+    duration: 1.35,
+  });
 };
 </script>
 
@@ -21,7 +29,7 @@ const goTo = (hash: string) => {
   <section
     id="home"
     ref="heroRoot"
-    class="hero relative flex min-h-screen items-center justify-center overflow-hidden bg-personal-dark-blue-1 px-6 py-28 md:px-10"
+    class="hero relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-28 md:px-10"
   >
     <div class="hero-atmosphere pointer-events-none absolute inset-0" aria-hidden="true">
       <div class="hero-glow hero-glow--a absolute -left-24 top-10 h-[28rem] w-[28rem] rounded-full"></div>
@@ -58,7 +66,7 @@ const goTo = (hash: string) => {
       </div>
 
       <h1
-        class="hero-title max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl"
+        class="hero-title max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight text-heading sm:text-6xl md:text-7xl lg:text-8xl"
       >
         {{ trans("fullName") }}
       </h1>
@@ -71,9 +79,9 @@ const goTo = (hash: string) => {
         {{ trans("heroLead") }}
       </p>
 
-      <div class="hero-cta mt-6 flex flex-wrap items-center justify-center gap-2">
+      <div class="hero-meta mt-6 flex flex-wrap items-center justify-center gap-2">
         <span
-          class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-600/15 px-3 py-1.5 text-xs font-semibold tracking-wide text-sky-200 uppercase"
+          class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-600/15 px-3 py-1.5 text-xs font-semibold tracking-wide text-sky-700 uppercase dark-badge"
         >
           <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400" aria-hidden="true"></span>
           {{ trans("availableRemote") }}
@@ -81,27 +89,27 @@ const goTo = (hash: string) => {
         <span class="text-sm text-gray-400">{{ trans("openToRoles") }}</span>
       </div>
 
-      <div class="mt-10 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
+      <div class="hero-actions mt-10 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
         <a
           href="#contact"
-          class="hero-cta hero-cta--magnetic inline-flex w-full items-center justify-center gap-2 rounded-md bg-sky-600 px-7 py-3.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-sky-500 sm:w-auto"
+          class="hero-btn hero-btn--primary hero-cta--magnetic inline-flex w-full items-center justify-center gap-2 rounded-md bg-sky-600 px-7 py-3.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-sky-500 sm:w-auto"
           @click.prevent="goTo('#contact')"
         >
-          <font-awesome-icon icon="fa-solid fa-envelope" />
+          <font-awesome-icon icon="fa-solid fa-envelope" class="fa-fw" />
           {{ trans("contactme") }}
         </a>
         <a
           :href="links.cv"
           target="_blank"
           rel="noopener noreferrer"
-          class="hero-cta hero-cta--magnetic inline-flex w-full items-center justify-center gap-2 rounded-md border border-gray-600 bg-transparent px-7 py-3.5 text-base font-medium text-gray-100 transition-colors duration-300 hover:border-sky-400 hover:text-white sm:w-auto"
+          class="hero-btn hero-btn--ghost hero-cta--magnetic inline-flex w-full items-center justify-center gap-2 rounded-md border border-gray-600 bg-transparent px-7 py-3.5 text-base font-medium text-gray-100 transition-colors duration-300 hover:border-sky-400 hover:text-white sm:w-auto"
         >
-          <font-awesome-icon icon="fa-solid fa-file-lines" />
+          <font-awesome-icon icon="fa-solid fa-file-lines" class="fa-fw" />
           {{ trans("downloadCV") }}
         </a>
       </div>
 
-      <div class="hero-cta mt-8 flex items-center gap-5 text-sm text-gray-400">
+      <div class="hero-social mt-8 flex items-center gap-5 text-sm text-gray-400">
         <a
           :href="RRSS.linkedin"
           target="_blank"

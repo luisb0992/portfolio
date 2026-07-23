@@ -37,6 +37,8 @@ export const technologies: Record<string, string> = {
   javascript: "Javascript",
   docker: "Docker",
   api: "API",
+  aws: "AWS",
+  cicd: "CI/CD",
 };
 
 /**
@@ -55,6 +57,8 @@ const TECH_ALIASES: Record<string, string[]> = {
   javascript: ["javascript", "js"],
   docker: ["docker"],
   api: ["api"],
+  aws: ["aws", "amazonwebservices"],
+  cicd: ["cicd", "ci", "cd"],
 };
 
 const normalizeTech = (value: string): string =>
