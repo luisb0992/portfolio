@@ -14,5 +14,10 @@ export type Project = {
 	tecnologies: Tecnology[];
 	year: string;
 	category?: string;
+	/** Keywords / SEO */
 	tags?: string[];
+	/** Short architecture line for detail view */
+	architecture?: string;
+	/** Concrete contributions shown as highlights */
+	contributions?: string[];
 };

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject, ref } from "vue";
-import { useStaggerReveal } from "@/composables/useGsap";
 import { useSectionShowcase } from "@/composables/useSectionShowcase";
+import { useExperienceScrollStory } from "@/composables/useExperienceScrollStory";
 import SectionDecor from "@/components/SectionDecor.vue";
 import SectionHeader from "@/components/SectionHeader.vue";
 import { experienceItems } from "@/data/experience";
@@ -10,8 +10,8 @@ const trans: any = inject("trans");
 const sectionRoot = ref<HTMLElement | null>(null);
 const listRoot = ref<HTMLElement | null>(null);
 
-useSectionShowcase(sectionRoot);
-useStaggerReveal(listRoot, "[data-stagger]");
+useSectionShowcase(sectionRoot, { variant: "draw" });
+useExperienceScrollStory(listRoot);
 </script>
 
 <template>
@@ -24,14 +24,15 @@ useStaggerReveal(listRoot, "[data-stagger]");
 
     <div class="relative container mx-auto px-5 py-24">
       <SectionHeader
-        :eyebrow="trans('allExperience')"
+        :eyebrow="trans('careerPath')"
         :title="trans('experience')"
         :subtitle="trans('experienceLead')"
       />
 
       <div ref="listRoot" class="relative mx-auto max-w-3xl">
         <div
-          class="pointer-events-none absolute bottom-0 left-[11px] top-2 w-px bg-gradient-to-b from-sky-400/60 via-white/15 to-transparent md:left-[15px]"
+          data-rail-line
+          class="experience-rail pointer-events-none absolute bottom-0 left-[11px] top-2 w-px bg-gradient-to-b from-sky-400/70 via-sky-400/25 to-transparent md:left-[15px]"
           aria-hidden="true"
         ></div>
 

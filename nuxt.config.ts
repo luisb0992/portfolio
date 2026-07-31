@@ -84,6 +84,12 @@ export default defineNuxtConfig({
           rel: "apple-touch-icon",
           href: "/assets/img/favicon/apple-touch-icon.png",
         },
+        {
+          rel: "preload",
+          as: "image",
+          href: "/assets/img/isotipo-luisandev.webp",
+          type: "image/webp",
+        },
       ],
       script: [
         {

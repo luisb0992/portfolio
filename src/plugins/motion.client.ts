@@ -99,6 +99,18 @@ export default defineNuxtPlugin((nuxtApp) => {
   const onMotionPreferenceChange = () => initLenis();
   media.addEventListener("change", onMotionPreferenceChange);
 
+  // Pausa Lenis/GSAP ticker fuera de pestaña (ahorro CPU/batería)
+  const onVisibility = () => {
+    if (document.visibilityState === "hidden") {
+      gsap.ticker.sleep();
+      return;
+    }
+    gsap.ticker.wake();
+    lenis?.resize();
+    ScrollTrigger.refresh();
+  };
+  document.addEventListener("visibilitychange", onVisibility);
+
   const router = useRouter();
   router.afterEach((to, from) => {
     nextTick(() => {
@@ -125,6 +137,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   const teardown = () => {
     media.removeEventListener("change", onMotionPreferenceChange);
+    document.removeEventListener("visibilitychange", onVisibility);
     destroyLenis();
   };
 

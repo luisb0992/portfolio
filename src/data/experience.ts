@@ -8,6 +8,7 @@ export type ExperienceItem = {
   stack: string[];
 };
 
+/** Orden cronológico inverso según LinkedIn (luisandev). */
 export const experienceItems: ExperienceItem[] = [
   {
     id: "linktic",
@@ -19,12 +20,28 @@ export const experienceItems: ExperienceItem[] = [
     stack: ["Laravel", "Docker", "CI/CD", "AWS"],
   },
   {
+    id: "startup-community",
+    company: "Startup Community",
+    roleKey: "exp_startup_role",
+    periodKey: "exp_startup_period",
+    descriptionKey: "exp_startup_desc",
+    stack: ["PHP", "Laravel", "Vue.js", "Web"],
+  },
+  {
     id: "grupo-market",
     company: "Grupo Market",
     roleKey: "exp_market_role",
     periodKey: "exp_market_period",
     descriptionKey: "exp_market_desc",
-    stack: ["Laravel", "Vue.js", "Fullstack", "Facturación"],
+    stack: ["Laravel", "Vue.js", "MySQL", "Facturación"],
+  },
+  {
+    id: "proyect-global",
+    company: "Proyect Global",
+    roleKey: "exp_global_role",
+    periodKey: "exp_global_period",
+    descriptionKey: "exp_global_desc",
+    stack: ["Laravel", "PHP", "HR", "Web"],
   },
   {
     id: "gestoy",
@@ -35,19 +52,11 @@ export const experienceItems: ExperienceItem[] = [
     stack: ["Laravel", "Vue.js", "Fullstack"],
   },
   {
-    id: "startup-community",
-    company: "Startup Community",
-    roleKey: "exp_startup_role",
-    periodKey: "exp_startup_period",
-    descriptionKey: "exp_startup_desc",
-    stack: ["PHP", "Laravel", "Web"],
-  },
-  {
-    id: "proyect-global",
-    company: "Proyect Global",
-    roleKey: "exp_global_role",
-    periodKey: "exp_global_period",
-    descriptionKey: "exp_global_desc",
-    stack: ["Software", "Web", "PHP"],
+    id: "kimberly-clark",
+    company: "Kimberly-Clark",
+    roleKey: "exp_kc_role",
+    periodKey: "exp_kc_period",
+    descriptionKey: "exp_kc_desc",
+    stack: ["Laravel", "Liderazgo", "Seguridad", "Plantas"],
   },
 ];

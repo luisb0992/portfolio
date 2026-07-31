@@ -13,8 +13,8 @@ const menuOpen = ref(false);
 
 const navItems = [
   { id: "home", key: "home" },
-  { id: "experience", key: "experience" },
   { id: "projects", key: "projects" },
+  { id: "experience", key: "experience" },
   { id: "skills", key: "skills" },
   { id: "contact", key: "contact" },
 ] as const;

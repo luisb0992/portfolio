@@ -1,14 +1,18 @@
 <script setup lang="ts">
-import { inject } from "vue";
+import { inject, ref } from "vue";
 import SectionDecor from "@/components/SectionDecor.vue";
 import { lang } from "@/lang/config";
 import { findProjectBySlug } from "@/utils/projects";
 import { projectSlug } from "@/utils/slug";
+import { useCaseEntrance } from "@/composables/useCaseEntrance";
+
 const route = useRoute();
 const router = useRouter();
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl as string;
 const trans: any = inject("trans");
+const caseRoot = ref<HTMLElement | null>(null);
+useCaseEntrance(caseRoot);
 
 const backToProjects = async () => {
   await router.push({ path: "/", hash: "#projects" });
@@ -80,11 +84,12 @@ useHead({
 
 <template>
   <main id="main" class="text-gray-200">
-    <article class="relative overflow-hidden">
+    <article ref="caseRoot" class="relative overflow-hidden">
       <SectionDecor variant="a" />
       <div class="relative container mx-auto px-6 py-16 md:py-24">
         <button
           type="button"
+          data-case-back
           class="mb-10 inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-logo-light-blue"
           @click="backToProjects"
         >
@@ -94,37 +99,71 @@ useHead({
         <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           <div>
             <p
+              data-case-year
               class="mb-3 text-sm font-semibold tracking-[0.3em] text-sky-300/90 uppercase"
             >
               {{ project.year }}
             </p>
-            <h1 class="text-4xl font-bold tracking-tight text-white md:text-5xl">
+            <h1
+              data-case-title
+              class="text-4xl font-bold tracking-tight text-white md:text-5xl"
+            >
               {{ project.name }}
             </h1>
             <span
               class="mt-5 mb-1 block h-px w-16 bg-gradient-to-r from-sky-400 to-transparent"
             ></span>
-            <p class="mt-6 max-w-2xl text-lg leading-relaxed text-gray-400">
+            <p
+              data-case-body
+              class="mt-6 max-w-2xl text-lg leading-relaxed text-gray-400"
+            >
               {{ project.description }}
+            </p>
+
+            <p
+              v-if="project.architecture"
+              data-case-body
+              class="mt-5 max-w-2xl text-sm leading-relaxed text-gray-300"
+            >
+              <span class="font-semibold tracking-wide text-sky-300/90 uppercase">
+                {{ trans("architecture") }}:
+              </span>
+              {{ project.architecture }}
             </p>
 
             <div class="mt-8 flex flex-wrap gap-2">
               <span
                 v-for="(tec, index) in project.tecnologies"
                 :key="index"
+                data-case-chip
                 class="rounded-md border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-gray-200"
               >
                 {{ tec.category }}
               </span>
             </div>
 
-            <div v-if="project.tags?.length" class="mt-8">
+            <div
+              v-if="project.contributions?.length || project.tags?.length"
+              data-case-body
+              class="mt-8"
+            >
               <h2
                 class="mb-3 text-sm font-semibold tracking-[0.2em] text-gray-400 uppercase"
               >
                 {{ trans("highlights") }}
               </h2>
-              <ul class="flex flex-wrap gap-2">
+              <ul
+                v-if="project.contributions?.length"
+                class="max-w-2xl list-disc space-y-2 pl-5 text-base leading-relaxed text-gray-300"
+              >
+                <li
+                  v-for="item in project.contributions"
+                  :key="item"
+                >
+                  {{ item }}
+                </li>
+              </ul>
+              <ul v-else class="flex flex-wrap gap-2">
                 <li
                   v-for="tag in project.tags"
                   :key="tag"
@@ -135,7 +174,10 @@ useHead({
               </ul>
             </div>
 
-            <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div
+              data-case-actions
+              class="mt-10 flex flex-col gap-3 sm:flex-row"
+            >
               <a
                 v-if="project.url"
                 :href="project.url"

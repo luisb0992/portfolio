@@ -45,8 +45,8 @@ onMounted(async () => {
 <template>
   <main id="main">
     <Whoiam />
-    <Experience />
     <Project />
+    <Experience />
     <Skills />
     <Contact />
   </main>

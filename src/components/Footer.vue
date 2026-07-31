@@ -12,8 +12,8 @@ const { scrollTo } = useSmoothScroll();
 
 const footerNav = [
   { id: "home", key: "home" },
-  { id: "experience", key: "experience" },
   { id: "projects", key: "projects" },
+  { id: "experience", key: "experience" },
   { id: "skills", key: "skills" },
   { id: "contact", key: "contact" },
 ] as const;
@@ -53,7 +53,7 @@ const toSection = async (id: string) => {
             </div>
           </NuxtLink>
           <p class="mt-4 text-sm leading-relaxed text-gray-400">
-            {{ trans("contactCopy") }}
+            {{ trans("footerCopy") }}
           </p>
         </div>
 

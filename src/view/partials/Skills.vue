@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject, ref } from "vue";
-import { useStaggerReveal } from "@/composables/useGsap";
 import { useSectionShowcase } from "@/composables/useSectionShowcase";
+import { useSkillsScrollStory } from "@/composables/useSkillsScrollStory";
 import SectionDecor from "@/components/SectionDecor.vue";
 import SectionHeader from "@/components/SectionHeader.vue";
 
@@ -9,8 +9,8 @@ const trans: any = inject("trans");
 const sectionRoot = ref<HTMLElement | null>(null);
 const cardsRoot = ref<HTMLElement | null>(null);
 
-useSectionShowcase(sectionRoot);
-useStaggerReveal(cardsRoot, "[data-stagger]");
+useSectionShowcase(sectionRoot, { variant: "fade" });
+useSkillsScrollStory(cardsRoot);
 
 const skillGroups = [
   {
@@ -104,8 +104,9 @@ const skillGroups = [
 
     <div class="relative container mx-auto px-5 pb-24 pt-8">
       <SectionHeader
-        :eyebrow="trans('allExperience')"
+        :eyebrow="trans('stackLabel')"
         :title="trans('skills')"
+        :subtitle="trans('skillsLead')"
       />
 
       <div ref="cardsRoot" class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">

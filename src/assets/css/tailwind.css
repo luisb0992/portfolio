@@ -114,8 +114,8 @@ html.lenis-smooth [data-lenis-prevent] {
 /* View Transitions API — fade suave (sin translate para evitar saltos con Lenis) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.4s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-duration: 0.48s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 ::view-transition-old(root) {
@@ -127,8 +127,8 @@ html.lenis-smooth [data-lenis-prevent] {
 }
 
 ::view-transition-group(*) {
-  animation-duration: 0.45s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-vt {
@@ -157,6 +157,7 @@ html.lenis-smooth [data-lenis-prevent] {
 
 /* Hero: oculto hasta GSAP (evita flash SSR → split → animate) */
 html.js-motion .hero:not(.hero-ready) .hero-brand,
+html.js-motion .hero:not(.hero-ready) .hero-logo-wrap,
 html.js-motion .hero:not(.hero-ready) .hero-title,
 html.js-motion .hero:not(.hero-ready) .hero-role,
 html.js-motion .hero:not(.hero-ready) .hero-about,
@@ -165,9 +166,34 @@ html.js-motion .hero:not(.hero-ready) .hero-actions,
 html.js-motion .hero:not(.hero-ready) .hero-social,
 html.js-motion .hero:not(.hero-ready) .hero-scroll,
 html.js-motion .hero:not(.hero-ready) .hero-line,
-html.js-motion .hero:not(.hero-ready) .hero-orb {
+html.js-motion .hero:not(.hero-ready) .hero-nebula {
   opacity: 0;
   visibility: hidden;
+}
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress__bar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent) 0%,
+    var(--color-brand) 55%,
+    var(--color-accent-soft) 100%
+  );
 }
 
 /* Header */
@@ -431,11 +457,23 @@ html.js-motion .hero:not(.hero-ready) .hero-orb {
 }
 
 .hero-atmosphere {
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.hero-nebula {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-atmosphere__veil {
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(4, 152, 244, 0.2), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(71, 51, 204, 0.28), transparent 50%),
-    radial-gradient(ellipse 40% 35% at 0% 80%, rgba(0, 40, 100, 0.35), transparent 55%),
-    var(--color-bg);
+    radial-gradient(ellipse 70% 55% at 50% 42%, transparent 35%, rgba(18, 2, 31, 0.45) 100%),
+    linear-gradient(180deg, rgba(18, 2, 31, 0.15) 0%, transparent 35%, rgba(18, 2, 31, 0.55) 100%);
+  pointer-events: none;
 }
 
 .section-atmosphere {
@@ -451,10 +489,13 @@ html.js-motion .hero:not(.hero-ready) .hero-orb {
 }
 
 html.theme-light .hero-atmosphere {
+  background: var(--color-bg);
+}
+
+html.theme-light .hero-atmosphere__veil {
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(4, 152, 244, 0.14), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(71, 51, 204, 0.1), transparent 50%),
-    var(--color-bg);
+    radial-gradient(ellipse 70% 55% at 50% 42%, transparent 40%, rgba(244, 241, 250, 0.55) 100%),
+    linear-gradient(180deg, rgba(244, 241, 250, 0.2) 0%, transparent 40%, rgba(244, 241, 250, 0.65) 100%);
 }
 
 html.theme-light .section-atmosphere {
@@ -650,6 +691,11 @@ html.theme-dark #experience article {
   border-radius: 0.75rem;
   background: color-mix(in srgb, var(--color-surface) 88%, #000 12%);
   aspect-ratio: 16 / 10;
+  transition: box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-item__media:hover {
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--color-accent) 55%, transparent);
 }
 
 .project-item__index {
@@ -830,8 +876,11 @@ html.theme-dark #experience article {
   transform: scale(1);
 }
 
-.project-item:hover .lazy-image__img.is-visible {
-  transform: scale(1.04);
+/* Hover scale lo maneja GSAP (useProjectMediaMotion); fallback CSS suave */
+@media (prefers-reduced-motion: reduce) {
+  .project-item:hover .lazy-image__img.is-visible {
+    transform: none;
+  }
 }
 
 @keyframes lazy-shimmer {

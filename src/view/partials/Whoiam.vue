@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { inject, ref } from "vue";
 import { useHeroShowcase } from "@/composables/useHeroShowcase";
+import { useHeroScrollExit } from "@/composables/useHeroScrollExit";
+import HeroNebula from "@/components/HeroNebula.vue";
 
 const links: any = inject("links");
 const RRSS: any = inject("RRSS");
@@ -11,6 +13,7 @@ const { scrollTo } = useSmoothScroll();
 
 const heroRoot = ref<HTMLElement | null>(null);
 useHeroShowcase(heroRoot);
+useHeroScrollExit(heroRoot);
 const brandLogo = "/assets/img/isotipo-luisandev.webp";
 
 const goTo = async (hash: string) => {
@@ -32,19 +35,10 @@ const goTo = async (hash: string) => {
     class="hero relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-28 md:px-10"
   >
     <div class="hero-atmosphere pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="hero-glow hero-glow--a absolute -left-24 top-10 h-[28rem] w-[28rem] rounded-full"></div>
-      <div class="hero-glow hero-glow--b absolute -right-16 bottom-0 h-[26rem] w-[26rem] rounded-full"></div>
-      <div class="hero-grid absolute inset-0"></div>
-
-      <span class="hero-orb hero-orb--1 absolute left-[12%] top-[22%] h-3 w-3 rounded-full bg-sky-400/70"></span>
-      <span class="hero-orb hero-orb--2 absolute right-[18%] top-[30%] h-2 w-2 rounded-full bg-indigo-300/60"></span>
-      <span class="hero-orb hero-orb--3 absolute bottom-[24%] left-[22%] h-2.5 w-2.5 rounded-full border border-sky-300/50"></span>
-      <span
-        class="hero-orb hero-orb--1 absolute right-[12%] bottom-[28%] h-16 w-16 rounded-full border border-white/10"
-      ></span>
-      <span
-        class="hero-orb hero-orb--2 absolute left-[8%] bottom-[18%] h-24 w-24 rounded-full border border-sky-500/15"
-      ></span>
+      <ClientOnly>
+        <HeroNebula />
+      </ClientOnly>
+      <div class="hero-atmosphere__veil absolute inset-0"></div>
     </div>
 
     <div class="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">

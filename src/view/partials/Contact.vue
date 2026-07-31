@@ -8,7 +8,11 @@ const RRSS: any = inject("RRSS");
 const trans: any = inject("trans");
 const sectionRoot = ref<HTMLElement | null>(null);
 
-useSectionShowcase(sectionRoot, { magnetic: ".contact-btn" });
+useSectionShowcase(sectionRoot, {
+  variant: "fade",
+  magnetic: ".contact-btn",
+  magneticStrength: "strong",
+});
 </script>
 
 <template>
@@ -26,21 +30,9 @@ useSectionShowcase(sectionRoot, { magnetic: ".contact-btn" });
         :subtitle="trans('contactCopy')"
       />
 
-      <div class="mb-8 flex flex-wrap items-center justify-center gap-3" data-reveal>
-        <span
-          class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-600/15 px-3 py-1.5 text-xs font-semibold tracking-wide text-sky-200 uppercase"
-        >
-          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400" aria-hidden="true"></span>
-          {{ trans("availableRemote") }}
-        </span>
-        <span class="text-sm text-gray-400">{{ trans("openToRoles") }}</span>
-      </div>
-
-      <div
-        class="mx-auto grid max-w-4xl grid-cols-1 gap-4 md:grid-cols-3"
-        data-reveal
-      >
+      <div class="mx-auto grid max-w-4xl grid-cols-1 gap-4 md:grid-cols-3">
         <a
+          data-reveal
           :href="'mailto:' + RRSS.emailFour"
           class="contact-btn bg-sky-600 hover:bg-sky-500"
         >
@@ -48,6 +40,7 @@ useSectionShowcase(sectionRoot, { magnetic: ".contact-btn" });
           <span class="contact-btn__label break-all">{{ RRSS.emailFour }}</span>
         </a>
         <a
+          data-reveal
           :href="RRSS.linkedin"
           target="_blank"
           rel="noopener noreferrer"
@@ -57,6 +50,7 @@ useSectionShowcase(sectionRoot, { magnetic: ".contact-btn" });
           <span class="contact-btn__label">LinkedIn</span>
         </a>
         <a
+          data-reveal
           :href="RRSS.whatsapp"
           target="_blank"
           rel="noopener noreferrer"

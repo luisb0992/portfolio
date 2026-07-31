@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { inject, ref, watch } from "vue";
+import { inject, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import useProject from "@/view/composables/useProject";
-import { useStaggerReveal } from "@/composables/useGsap";
 import { useSectionShowcase } from "@/composables/useSectionShowcase";
+import { useProjectMediaMotion } from "@/composables/useProjectMediaMotion";
+import { useProjectScrollStory } from "@/composables/useProjectScrollStory";
 import { projectSlug } from "@/utils/slug";
 import SectionDecor from "@/components/SectionDecor.vue";
 import SectionHeader from "@/components/SectionHeader.vue";
@@ -28,12 +29,9 @@ const router = useRouter();
 const sectionRoot = ref<HTMLElement | null>(null);
 const gridRoot = ref<HTMLElement | null>(null);
 
-useSectionShowcase(sectionRoot);
-const { refresh } = useStaggerReveal(gridRoot, "[data-stagger]");
-
-watch(proyectsOrdered, () => {
-  refresh();
-});
+useSectionShowcase(sectionRoot, { variant: "mask" });
+useProjectScrollStory(gridRoot, proyectsOrdered);
+useProjectMediaMotion(gridRoot, proyectsOrdered);
 
 const slugOf = (image: string, year: string) => projectSlug(image, year);
 
@@ -62,8 +60,9 @@ const padIndex = (index: number) => String(index + 1).padStart(2, "0");
 
     <div class="relative mx-auto max-w-6xl px-5 py-24 md:px-8">
       <SectionHeader
-        :eyebrow="trans('allProjects')"
+        :eyebrow="trans('selectedWork')"
         :title="trans('projects')"
+        :subtitle="trans('projectsLead')"
       />
 
       <div class="projects-toolbar mb-12" data-reveal>

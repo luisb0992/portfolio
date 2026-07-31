@@ -2,13 +2,14 @@ import { onMounted, onBeforeUnmount, nextTick, watch, type Ref } from "vue";
 import gsap from "gsap";
 import SplitType from "split-type";
 import { lang } from "@/lang/config";
-import { prefersReducedMotion } from "@/composables/useGsap";
+import { isFinePointer, prefersReducedMotion } from "@/composables/useGsap";
 import { motionDur, motionEase } from "@/composables/motion";
+import { bindMagneticButtons } from "@/composables/useMagnetic";
 
 type SplitInstance = InstanceType<typeof SplitType>;
 
 /**
- * Hero editorial: máscaras de palabra, entrada calmada, sin saltos en CTAs.
+ * Momento focal del portfolio: máscaras de palabra + composición calmada.
  */
 export const useHeroShowcase = (root: Ref<HTMLElement | null>) => {
   let ctx: gsap.Context | undefined;
@@ -17,6 +18,7 @@ export const useHeroShowcase = (root: Ref<HTMLElement | null>) => {
   let mouseMoveHandler: ((event: MouseEvent) => void) | undefined;
   let mouseLeaveHandler: (() => void) | undefined;
   let safetyTimer: ReturnType<typeof setTimeout> | undefined;
+  let mm: gsap.MatchMedia | undefined;
 
   const cleanupSplits = () => {
     titleSplit?.revert();
@@ -33,104 +35,45 @@ export const useHeroShowcase = (root: Ref<HTMLElement | null>) => {
     if (!root.value) return;
     root.value
       .querySelectorAll<HTMLElement>(
-        ".hero-brand, .hero-title, .hero-role, .hero-about, .hero-meta, .hero-actions, .hero-btn, .hero-social, .hero-scroll, .hero-line, .hero-orb"
+        ".hero-brand, .hero-title, .hero-role, .hero-about, .hero-meta, .hero-actions, .hero-btn, .hero-social, .hero-scroll, .hero-line, .hero-logo-wrap, .hero-nebula"
       )
       .forEach((el) => {
         gsap.set(el, { clearProps: "all" });
         el.style.opacity = "1";
         el.style.visibility = "visible";
         el.style.transform = "none";
+        el.style.filter = "";
+        el.style.clipPath = "";
       });
     markReady();
   };
 
-  const bindMagnetic = (scope: gsap.Context) => {
-    if (!root.value) return;
-
-    root.value
-      .querySelectorAll<HTMLElement>(".hero-cta--magnetic")
-      .forEach((btn) => {
-        const onMove = (event: MouseEvent) => {
-          if (!root.value?.classList.contains("hero-ready")) return;
-          const rect = btn.getBoundingClientRect();
-          const x = event.clientX - rect.left - rect.width / 2;
-          const y = event.clientY - rect.top - rect.height / 2;
-          gsap.to(btn, {
-            x: x * 0.08,
-            y: y * 0.1,
-            duration: 0.55,
-            ease: motionEase.soft,
-            overwrite: "auto",
-          });
-        };
-
-        const onLeave = () => {
-          gsap.to(btn, {
-            x: 0,
-            y: 0,
-            duration: 0.7,
-            ease: motionEase.out,
-            overwrite: "auto",
-          });
-        };
-
-        btn.addEventListener("mousemove", onMove);
-        btn.addEventListener("mouseleave", onLeave);
-        scope.add(() => {
-          btn.removeEventListener("mousemove", onMove);
-          btn.removeEventListener("mouseleave", onLeave);
-        });
-      });
-  };
-
   const bindParallax = () => {
-    if (!root.value) return;
+    if (!root.value || !isFinePointer()) return;
 
-    const layerA = root.value.querySelector<HTMLElement>(".hero-glow--a");
-    const layerB = root.value.querySelector<HTMLElement>(".hero-glow--b");
-    const grid = root.value.querySelector<HTMLElement>(".hero-grid");
+    const nebula = root.value.querySelector<HTMLElement>(".hero-nebula");
 
     mouseMoveHandler = (event: MouseEvent) => {
-      if (!root.value) return;
+      if (!root.value || !nebula) return;
       const rect = root.value.getBoundingClientRect();
       const nx = (event.clientX - rect.left) / rect.width - 0.5;
       const ny = (event.clientY - rect.top) / rect.height - 0.5;
 
-      if (layerA) {
-        gsap.to(layerA, {
-          x: nx * 28,
-          y: ny * 20,
-          duration: 1.35,
-          ease: motionEase.soft,
-          overwrite: "auto",
-        });
-      }
-      if (layerB) {
-        gsap.to(layerB, {
-          x: nx * -34,
-          y: ny * -24,
-          duration: 1.55,
-          ease: motionEase.soft,
-          overwrite: "auto",
-        });
-      }
-      if (grid) {
-        gsap.to(grid, {
-          x: nx * -8,
-          y: ny * -5,
-          duration: 1.45,
-          ease: motionEase.soft,
-          overwrite: "auto",
-        });
-      }
+      gsap.to(nebula, {
+        x: nx * 18,
+        y: ny * 12,
+        duration: 1.25,
+        ease: motionEase.soft,
+        overwrite: "auto",
+      });
     };
 
     mouseLeaveHandler = () => {
-      const targets = [layerA, layerB, grid].filter(Boolean) as HTMLElement[];
-      gsap.to(targets, {
+      if (!nebula) return;
+      gsap.to(nebula, {
         x: 0,
         y: 0,
-        duration: 1.4,
+        duration: 1.25,
         ease: motionEase.out,
         overwrite: "auto",
       });
@@ -151,13 +94,29 @@ export const useHeroShowcase = (root: Ref<HTMLElement | null>) => {
     mouseLeaveHandler = undefined;
   };
 
+  const wrapWords = (el: HTMLElement | null, splitRef: "title" | "role") => {
+    if (!el) return;
+    const split = new SplitType(el, { types: "words", tagName: "span" });
+    if (splitRef === "title") titleSplit = split;
+    else roleSplit = split;
+
+    split.words?.forEach((word) => {
+      const mask = document.createElement("span");
+      mask.className = "hero-mask";
+      word.parentNode?.insertBefore(mask, word);
+      mask.appendChild(word);
+    });
+  };
+
   const run = async () => {
     await nextTick();
     if (safetyTimer) clearTimeout(safetyTimer);
     unbindParallax();
+    mm?.revert();
     ctx?.revert();
     cleanupSplits();
     ctx = undefined;
+    mm = undefined;
 
     if (!root.value) return;
 
@@ -168,33 +127,14 @@ export const useHeroShowcase = (root: Ref<HTMLElement | null>) => {
       return;
     }
 
-    const titleEl = root.value.querySelector<HTMLElement>(".hero-title");
-    const roleEl = root.value.querySelector<HTMLElement>(".hero-role");
-
-    if (titleEl) {
-      titleSplit = new SplitType(titleEl, { types: "words", tagName: "span" });
-      titleSplit.words?.forEach((word) => {
-        const mask = document.createElement("span");
-        mask.className = "hero-mask";
-        word.parentNode?.insertBefore(mask, word);
-        mask.appendChild(word);
-      });
-    }
-    if (roleEl) {
-      roleSplit = new SplitType(roleEl, { types: "words", tagName: "span" });
-      roleSplit.words?.forEach((word) => {
-        const mask = document.createElement("span");
-        mask.className = "hero-mask";
-        word.parentNode?.insertBefore(mask, word);
-        mask.appendChild(word);
-      });
-    }
+    wrapWords(root.value.querySelector<HTMLElement>(".hero-title"), "title");
+    wrapWords(root.value.querySelector<HTMLElement>(".hero-role"), "role");
 
     ctx = gsap.context((self) => {
       const titleWords = titleSplit?.words ?? [];
       const roleWords = roleSplit?.words ?? [];
+      const logoWrap = root.value!.querySelector<HTMLElement>(".hero-logo-wrap");
 
-      // Bloques secundarios: solo fade (sin Y) → sin saltos de layout
       gsap.set(
         ".hero-brand, .hero-about, .hero-meta, .hero-actions, .hero-social, .hero-scroll",
         { autoAlpha: 0 }
@@ -202,30 +142,57 @@ export const useHeroShowcase = (root: Ref<HTMLElement | null>) => {
       gsap.set(".hero-line", {
         scaleX: 0,
         autoAlpha: 1,
-        transformOrigin: "left center",
+        transformOrigin: "center center",
       });
-      gsap.set(".hero-orb", { autoAlpha: 0 });
       gsap.set(".hero-title, .hero-role", { autoAlpha: 1 });
+      gsap.set(".hero-nebula", { autoAlpha: 0, scale: 1.06 });
 
-      if (titleWords.length) gsap.set(titleWords, { yPercent: 110 });
-      if (roleWords.length) gsap.set(roleWords, { yPercent: 110 });
+      if (logoWrap) {
+        gsap.set(logoWrap, {
+          autoAlpha: 0,
+          scale: 0.88,
+          filter: "blur(8px)",
+        });
+      }
+
+      if (titleWords.length) gsap.set(titleWords, { yPercent: 115 });
+      if (roleWords.length) gsap.set(roleWords, { yPercent: 115 });
 
       const tl = gsap.timeline({
         defaults: { ease: motionEase.out },
         onComplete: () => {
           gsap.set(
-            ".hero-brand, .hero-about, .hero-meta, .hero-actions, .hero-social, .hero-scroll, .hero-btn",
-            { clearProps: "transform" }
+            ".hero-brand, .hero-about, .hero-meta, .hero-actions, .hero-social, .hero-scroll, .hero-btn, .hero-logo-wrap, .hero-nebula",
+            { clearProps: "transform,filter" }
           );
           markReady();
-          bindMagnetic(self);
+          bindMagneticButtons(self, root.value!, ".hero-cta--magnetic", "strong");
         },
       });
 
-      tl.to(".hero-brand", { autoAlpha: 1, duration: 0.85 }, 0.05).to(
+      tl.to(
+        ".hero-nebula",
+        { autoAlpha: 1, scale: 1, duration: 1.35, ease: motionEase.soft },
+        0
+      );
+
+      if (logoWrap) {
+        tl.to(
+          logoWrap,
+          {
+            autoAlpha: 1,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 0.95,
+          },
+          0.12
+        );
+      }
+
+      tl.to(".hero-brand", { autoAlpha: 1, duration: 0.7 }, 0.18).to(
         ".hero-line",
         { scaleX: 1, duration: motionDur.line, ease: motionEase.inOut },
-        "-=0.55"
+        "-=0.4"
       );
 
       if (titleWords.length) {
@@ -234,10 +201,10 @@ export const useHeroShowcase = (root: Ref<HTMLElement | null>) => {
           {
             yPercent: 0,
             duration: motionDur.hero,
-            stagger: 0.06,
+            stagger: 0.055,
             ease: motionEase.out,
           },
-          "-=0.45"
+          "-=0.35"
         );
       }
 
@@ -247,54 +214,29 @@ export const useHeroShowcase = (root: Ref<HTMLElement | null>) => {
           {
             yPercent: 0,
             duration: motionDur.word,
-            stagger: 0.04,
+            stagger: 0.035,
             ease: motionEase.out,
           },
-          "-=0.65"
+          "-=0.7"
         );
       }
 
-      tl.to(".hero-about", { autoAlpha: 1, duration: 0.75 }, "-=0.45")
-        .to(".hero-meta", { autoAlpha: 1, duration: 0.55 }, "-=0.4")
-        .to(".hero-actions", { autoAlpha: 1, duration: 0.65 }, "-=0.35")
-        .to(".hero-social", { autoAlpha: 1, duration: 0.5 }, "-=0.35")
-        .to(
-          ".hero-orb",
-          {
-            autoAlpha: 1,
-            duration: 1.1,
-            stagger: 0.1,
-            ease: motionEase.soft,
-          },
-          "-=0.8"
-        )
-        .to(".hero-scroll", { autoAlpha: 1, duration: 0.45 }, "-=0.35");
+      tl.to(".hero-about", { autoAlpha: 1, duration: 0.7 }, "-=0.4")
+        .to(".hero-meta", { autoAlpha: 1, duration: 0.5 }, "-=0.38")
+        .to(".hero-actions", { autoAlpha: 1, duration: 0.6 }, "-=0.32")
+        .to(".hero-social", { autoAlpha: 1, duration: 0.45 }, "-=0.3")
+        .to(".hero-scroll", { autoAlpha: 1, duration: 0.4 }, "-=0.3");
 
-      gsap.to(".hero-glow--a", {
-        x: 18,
-        y: -12,
-        duration: 14,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-      });
-
-      gsap.to(".hero-glow--b", {
-        x: -16,
-        y: 14,
-        duration: 16,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-      });
-
-      gsap.to(".hero-scroll", {
-        y: 6,
-        duration: 1.8,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-        delay: 2.2,
+      mm = gsap.matchMedia();
+      mm.add("(min-width: 768px) and (pointer: fine)", () => {
+        gsap.to(".hero-scroll", {
+          y: 7,
+          duration: 1.9,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+          delay: 2,
+        });
       });
     }, root.value);
 
@@ -304,7 +246,7 @@ export const useHeroShowcase = (root: Ref<HTMLElement | null>) => {
       if (!root.value?.classList.contains("hero-ready")) {
         showStatic();
       }
-    }, 2800);
+    }, 3200);
   };
 
   onMounted(run);
@@ -320,6 +262,7 @@ export const useHeroShowcase = (root: Ref<HTMLElement | null>) => {
   onBeforeUnmount(() => {
     if (safetyTimer) clearTimeout(safetyTimer);
     unbindParallax();
+    mm?.revert();
     ctx?.revert();
     cleanupSplits();
   });

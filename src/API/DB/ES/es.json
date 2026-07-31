@@ -3,7 +3,7 @@
     "proyectos": [
       {
         "name": "Perulinks",
-        "description": "Desarrollo de una aplicación web para la gestión de perulinks, una herramienta que permite el streaming de películas y series, asi como la gestión de los mismos.",
+        "description": "Plataforma de streaming para gestionar y reproducir películas y series. Centraliza catálogo, reproducción y administración de contenidos para operadores del servicio.",
         "image": "perulink.webp",
         "url": "https://perulinks.com/",
         "repo": null,
@@ -31,11 +31,17 @@
           "Movies",
           "TV shows",
           "Management"
+        ],
+        "architecture": "Laravel + Vue/jQuery · API REST · panel de administración.",
+        "contributions": [
+          "Módulos de gestión de catálogo y reproducción",
+          "API para consumo de contenidos",
+          "Flujos de administración operativa"
         ]
       },
       {
         "name": "Coches Bebes",
-        "description": "Desarrollo de una aplicación web para la gestión de los coches de los bebes, lleva el control de las ventas e inventario de artículos.",
+        "description": "Sistema de inventario y ventas para artículos de coches de bebé. Controla stock, pedidos y operación comercial del negocio.",
         "image": "coches_bebe.webp",
         "url": "https://panel.littlebru.com/",
         "repo": "https://github.com/luisb0992/inventariocb",
@@ -56,11 +62,17 @@
           "Inventory",
           "Sales",
           "Management"
+        ],
+        "architecture": "Laravel · jQuery · panel web de inventario.",
+        "contributions": [
+          "Control de inventario y ventas",
+          "Panel operativo para el negocio",
+          "Base para seguimiento de stock"
         ]
       },
       {
         "name": "Savo Rental",
-        "description": "Desarrollo de una aplicación web para la gestión de los vehículos de la empresa Savo Rental, lleva el control de alquiler de vehículos distribuidos en diferentes empresas y sucursales.",
+        "description": "Plataforma de alquiler de vehículos multiempresa y multisucursal. Gestiona flota, reservas y operación distribuida en distintas sedes.",
         "image": "savo.webp",
         "url": "https://savo.savorent.com/",
         "repo": "https://github.com/luisb0992/savo",
@@ -81,11 +93,17 @@
           "Management",
           "Multi-currency",
           "branch office"
+        ],
+        "architecture": "Laravel · jQuery · multi-tenant por empresa/sucursal.",
+        "contributions": [
+          "Gestión de flota y alquileres",
+          "Soporte multiempresa y multisucursal",
+          "Flujos operativos de reservas"
         ]
       },
       {
         "name": "Planificacion de actividades",
-        "description": "Desarrollo de una aplicación web para la gestión de las actividades de la empresa KCV, lleva el control de las actividades de la empresa y de los empleados, asignación de tareas y reportes.",
+        "description": "Aplicación interna para planificar y asignar actividades en planta (KCV). Facilita tareas, seguimiento de empleados y reportes de ejecución.",
         "image": "actividades.webp",
         "url": null,
         "repo": "https://gitlab.com/CaciqueDev/actividades",
@@ -110,11 +128,17 @@
           "Assignment",
           "Reports",
           "Personal"
+        ],
+        "architecture": "Laravel · jQuery · reporting interno.",
+        "contributions": [
+          "Asignación y seguimiento de tareas",
+          "Reportes de actividades",
+          "Mejora de coordinación operativa"
         ]
       },
       {
         "name": "Control y Seguimiento de planta",
-        "description": "Desarrollo de una aplicación web para la gestión de la producción de las plantas en la empresa KCV, lleva el control de materia prima, asi como empaquetamiento y distribución.",
+        "description": "Sistema de control de producción en planta: materia prima, empaquetado y distribución. Da visibilidad al flujo productivo de punta a punta.",
         "image": "cys.webp",
         "url": null,
         "repo": "https://gitlab.com/CaciqueDev/syc",
@@ -139,11 +163,17 @@
           "Packaging",
           "Distribution",
           "Raw materials"
+        ],
+        "architecture": "Laravel · jQuery · módulos de producción y logística.",
+        "contributions": [
+          "Trazabilidad de materia prima y empaque",
+          "Seguimiento de distribución",
+          "Visibilidad del proceso productivo"
         ]
       },
       {
         "name": "Acceso de Personal KCV",
-        "description": "Desarrollo de una aplicación web para la gestión de los accesos de personal a la empresa KCV, lleva el control de los accesos de personal y de los empleados, implementa un código QR a distintas áreas de la planta.",
+        "description": "Control de acceso de personal a áreas de planta mediante códigos QR. Registra ingresos y restringe zonas según permisos.",
         "image": "qr.webp",
         "url": null,
         "repo": "https://gitlab.com/CaciqueDev/Acceso",
@@ -167,11 +197,17 @@
           "Management",
           "QR code",
           "Personal"
+        ],
+        "architecture": "Laravel · jQuery · control de acceso por QR.",
+        "contributions": [
+          "Acceso por QR a zonas de planta",
+          "Registro de ingresos de personal",
+          "Control de permisos por área"
         ]
       },
       {
         "name": "Academia Rusa",
-        "description": "Aplicación web que provee información de las universidades en Rusia, ajustando precios y horarios de los cursos.",
+        "description": "Sitio informativo de universidades y cursos en Rusia. Presenta precios, horarios y contenidos para atraer y orientar candidatos.",
         "image": "academia_rusa.webp",
         "url": "https://academiarusa.com/",
         "repo": null,
@@ -195,11 +231,17 @@
           "Education",
           "Russia",
           "Courses"
+        ],
+        "architecture": "Laravel · jQuery · catálogo de cursos/precios.",
+        "contributions": [
+          "Catálogo de universidades y cursos",
+          "Gestión de precios y horarios",
+          "Experiencia informativa orientada a conversión"
         ]
       },
       {
         "name": "Teraminer C.A",
-        "description": "Empresa Fintech Venezolana dedicada al uso de la tecnología blockchain en procesos comerciales, financieros e industriales. Plataforma interactiva para la comercialización de equipos tecnológicos, multimedia, servicios y minería digital.",
+        "description": "Plataforma fintech/comercial para equipos tecnológicos y servicios de minería digital. Combina catálogo, procesos comerciales y presencia digital.",
         "image": "teraminer.webp",
         "url": "https://teraminer.com.ve/",
         "repo": null,
@@ -224,11 +266,17 @@
           "Technology",
           "Commerce",
           "Mining"
+        ],
+        "architecture": "Laravel · jQuery · eCommerce/catálogo comercial.",
+        "contributions": [
+          "Catálogo y flujos comerciales",
+          "Base digital para operación fintech",
+          "Integración de servicios y productos"
         ]
       },
       {
         "name": "Agropatria S.A",
-        "description": "Empresa dedicada a la comercialización de productos agrícolas, con el objetivo de generar una fuente de ingresos para el sector agrícola.",
+        "description": "Presencia web para comercialización de productos agrícolas. Canal digital para difundir oferta y captar demanda del sector.",
         "image": "agropatria.webp",
         "url": null,
         "repo": "https://github.com/luisb0992/Agropatria",
@@ -251,11 +299,17 @@
           "Agriculture",
           "Commerce",
           "Products"
+        ],
+        "architecture": "Laravel · jQuery · sitio comercial.",
+        "contributions": [
+          "Sitio comercial del sector agrícola",
+          "Estructura de contenidos de producto",
+          "Base para captación de leads"
         ]
       },
       {
         "name": "TALS",
-        "description": "Aplicación web adaptativa que ayuda a los usuarios con discapacidad visual, a realizar actividades de aprendizaje y de apoyo a la vida diaria.",
+        "description": "Aplicación web accesible para usuarios con discapacidad visual. Apoya aprendizaje y actividades cotidianas con interfaz adaptativa.",
         "image": "tals.webp",
         "url": null,
         "repo": "https://github.com/luisb0992/tals",
@@ -274,11 +328,17 @@
           "Visual",
           "Learning",
           "Life"
+        ],
+        "architecture": "Laravel · frontend adaptativo · foco en accesibilidad.",
+        "contributions": [
+          "UI adaptada a necesidades de accesibilidad",
+          "Flujos de apoyo al aprendizaje",
+          "Experiencia usable con tecnologías asistivas"
         ]
       },
       {
         "name": "Inmuebles Peruanos",
-        "description": "Aplicación web que permite a los usuarios registrarse y comprar inmuebles en Perú, con el objetivo de generar una fuente de ingresos para el sector inmobiliario.",
+        "description": "Plataforma inmobiliaria para publicar y consultar propiedades en Perú. Conecta oferta con compradores mediante catálogo y registro.",
         "image": "inmuebles_peru.webp",
         "url": "https://inmuebles.littlebru.com/",
         "repo": null,
@@ -301,11 +361,17 @@
           "Real estate",
           "Commerce",
           "Products"
+        ],
+        "architecture": "Laravel · jQuery · listados inmobiliarios.",
+        "contributions": [
+          "Catálogo de inmuebles",
+          "Registro de usuarios",
+          "Flujos de consulta y contacto"
         ]
       },
       {
         "name": "Distribuidora Génesis",
-        "description": "Aplicación web que permite a los usuarios registrarse y comprar productos de anteojos al mayor, con el objetivo de generar una fuente de ingresos para el sector de venta de productos de anteojos.",
+        "description": "eCommerce B2B para venta al mayor de anteojos. Gestiona catálogo, pedidos y operación comercial del distribuidor.",
         "image": "distribuidora_genesis.webp",
         "url": "https://distribuidoragenesis.net/",
         "repo": "https://github.com/luisb0992/DistribuidoraGenesis",
@@ -329,11 +395,17 @@
           "Distribution",
           "Products",
           "Commerce"
+        ],
+        "architecture": "Laravel · jQuery · eCommerce mayorista.",
+        "contributions": [
+          "Catálogo y pedidos al mayor",
+          "Flujos de compra B2B",
+          "Base operativa de distribución"
         ]
       },
       {
         "name": "JAE Kimberly Clark Venezuela",
-        "description": "Aplicación web informativa, que muestra información de la empresa, sus productos y servicios, con el objetivo de generar una fuente de ingresos para el sector de venta de productos higiénicos.",
+        "description": "Sitio corporativo informativo de productos y servicios. Canal digital de marca para comunicar oferta y presencia institucional.",
         "image": "jaekcv.webp",
         "url": "https://caciquemaracay.com.ve/",
         "repo": null,
@@ -356,11 +428,17 @@
           "Hygiene",
           "Commerce",
           "Products"
+        ],
+        "architecture": "Laravel · jQuery · sitio corporativo.",
+        "contributions": [
+          "Presencia web institucional",
+          "Estructura de contenidos de producto",
+          "Base SEO/informativa de marca"
         ]
       },
       {
         "name": "Tienda Comercial",
-        "description": "Aplicación web que permite a los usuarios registrarse y comprar productos en el sector comercial, con el objetivo de generar una fuente de ingresos para el sector de venta de productos comerciales.",
+        "description": "Tienda online para compra de productos comerciales. Incluye catálogo, registro de usuarios y flujo de pedido.",
         "image": "tiendacv.webp",
         "url": null,
         "repo": "https://github.com/luisb0992/tiendacv",
@@ -383,11 +461,17 @@
           "Commerce",
           "Products",
           "Paypal"
+        ],
+        "architecture": "Laravel · jQuery · eCommerce.",
+        "contributions": [
+          "Catálogo y carrito/pedido",
+          "Registro de clientes",
+          "Operación comercial digital"
         ]
       },
       {
         "name": "Fikrea",
-        "description": "Aplicación web para firmar y compartir tus documentos con tus colaboradores, clientes y proveedores, junto a servicios como almacenamiento en la nube, verificación de documentos, firma electrónica, etc.",
+        "description": "Plataforma de firma electrónica y colaboración documental. Permite firmar, verificar y compartir documentos con clientes y proveedores.",
         "image": "fikrea.webp",
         "url": "https://fikrea.com/",
         "repo": "https://github.com/luisb0992/fikrea",
@@ -414,11 +498,17 @@
           "Sign",
           "Cloud",
           "Documents"
+        ],
+        "architecture": "Laravel · Vue · firma electrónica · almacenamiento en nube.",
+        "contributions": [
+          "Flujos de firma y verificación documental",
+          "Colaboración con clientes/proveedores",
+          "Integración de servicios de almacenamiento"
         ]
       },
       {
         "name": "App Proyect Global",
-        "description": "Empresa especializada en servicios de outsourcing de Recursos Humanos, con más de 3 años de trayectoria, trabajando con grandes compañías.",
+        "description": "Plataforma web para servicios de outsourcing de Recursos Humanos. Apoya operación con clientes corporativos y gestión de procesos RR. HH.",
         "image": "proyect_global.webp",
         "url": "https://proyectglobal.online/",
         "repo": "https://github.com/Project4Design/orbit-chile",
@@ -447,11 +537,17 @@
           "RRHH",
           "Services",
           "Jobs"
+        ],
+        "architecture": "Laravel · Vue · módulos de RR. HH. / operaciones.",
+        "contributions": [
+          "Módulos web de operación RR. HH.",
+          "Flujos para clientes corporativos",
+          "Base de producto para outsourcing"
         ]
       },
       {
         "name": "Diemar gestión y encomiendas",
-        "description": "Empresa que presta servicios de encomienda en toda Argentina, con las mejores tarifas del mercado y tracking de artículos.",
+        "description": "Sistema de gestión de encomiendas con tracking y tarifas. Digitaliza el seguimiento de envíos a lo largo de Argentina.",
         "image": "diemar_gestion.webp",
         "url": "https://gestion.sistemaexpreso.com.ar/#/login",
         "repo": "https://gitlab.com/grupo-market/diemar/expreso",
@@ -479,11 +575,17 @@
           "parcels",
           "tracking",
           "deliveries"
+        ],
+        "architecture": "Laravel · Vue · tracking de envíos.",
+        "contributions": [
+          "Gestión de encomiendas y tarifas",
+          "Tracking de artículos",
+          "Operación logística digital"
         ]
       },
       {
         "name": "Expo Print Santiago",
-        "description": "Exposición anual de charlas sobre lo ultimo de la industria gráfica de Latinoamérica, con un formato de comunicación híbrido y multiplataforma.",
+        "description": "Sitio del evento Expo Print Santiago: agenda, contenidos y comunicación híbrida. Canal digital para la industria gráfica latinoamericana.",
         "image": "expo_santiago.webp",
         "url": "https://www.printstgo.cl/",
         "repo": "https://github.com/gabriel-rl/expo-print-pack-latam",
@@ -511,11 +613,17 @@
           "talks",
           "video calls",
           "industries"
+        ],
+        "architecture": "Laravel · Vue · sitio de evento multiplataforma.",
+        "contributions": [
+          "Presencia digital del evento",
+          "Estructura de contenidos y agenda",
+          "Comunicación híbrida multiplataforma"
         ]
       },
       {
         "name": "Myeart",
-        "description": "La primera comunidad más grande de artistas en todo el mundo, un espacio donde la creatividad, la inspiración y el amor por el arte.",
+        "description": "Comunidad digital para artistas y creadores. Espacio para compartir proyectos, conectar perfiles y potenciar la red creativa.",
         "image": "myeart.webp",
         "url": "https://myeart.org/",
         "repo": "https://github.com/startupcommunity/myeart",
@@ -543,11 +651,17 @@
           "community",
           "creativity",
           "inspiration"
+        ],
+        "architecture": "Laravel · Vue · comunidad / perfiles sociales.",
+        "contributions": [
+          "Módulos de comunidad y perfiles",
+          "Publicación de proyectos creativos",
+          "Flujos de interacción entre usuarios"
         ]
       },
       {
         "name": "Bahia Motors",
-        "description": "Comercializar con profesionalismo, las marcas Honda y Acura en Panamá, satisfaciendo las expectativas de calidad, lujo, confort y seguridad de todos nuestros clientes, brindando un excelente respaldo de post venta y la atención que aseguren la continua preferencia por los productos que representamos.",
+        "description": "Sitio comercial para la representación Honda/Acura en Panamá. Comunica catálogo, postventa y propuesta de valor de la marca.",
         "image": "bahia_motors.webp",
         "url": "https://ordenesreparacion.bahiamotors.com/",
         "repo": "https://github.com/luisb0992/app-vehiculos",
@@ -575,11 +689,17 @@
           "repair",
           "Acura",
           "Honda"
+        ],
+        "architecture": "Laravel · Vue · sitio comercial automotriz.",
+        "contributions": [
+          "Presencia digital de concesionario",
+          "Estructura de catálogo y servicios",
+          "Experiencia orientada a captación"
         ]
       },
       {
         "name": "The startup community",
-        "description": "La comunidad que conecta Startups, Profesionales e Inversión. Nuestra misión consiste en aportar la conexión para que puedas desarrollar proyectos únicos que te permitan alcanzar nuevos universos.",
+        "description": "Plataforma comunitaria que conecta startups, profesionales e inversión. Facilita networking y visibilidad de iniciativas emprendedoras.",
         "image": "startup_community.webp",
         "url": "https://thestartup-community.com/",
         "repo": "https://github.com/startupcommunity/startup",
@@ -603,11 +723,17 @@
           "startups",
           "projects",
           "investments"
+        ],
+        "architecture": "Laravel · Vue · comunidad / networking.",
+        "contributions": [
+          "Módulos de conexión startup–inversión",
+          "Flujos de registro y perfiles",
+          "Landings y producto web de comunidad"
         ]
       },
       {
         "name": "Asesoria de cara",
-        "description": "Nos enfocamos en proporcionar soluciones personalizadas y efectivas para las necesidades de cada área de tu empresa. Nuestros profesionales son los aliados confiables y proactivos para lograr el éxito.",
+        "description": "Sitio de servicios de asesoría empresarial. Presenta soluciones por área y canaliza contacto comercial con profesionales.",
         "image": "asesoria_cara.webp",
         "url": "https://asesoriadecara.com/",
         "repo": "#",
@@ -631,11 +757,17 @@
           "consulting",
           "business",
           "company"
+        ],
+        "architecture": "Laravel · Vue · sitio de servicios / leads.",
+        "contributions": [
+          "Estructura de servicios por área",
+          "Captación de contacto comercial",
+          "Presencia digital profesional"
         ]
       },
       {
         "name": "Rotary puerto banus",
-        "description": "Rotary es una red mundial compuesta de 1 400 000 vecinos, amigos, líderes y personas dedicadas a solucionar problemas, quienes ven un planeta en que las personas se unen y toman acción para generar un cambio perdurable en el mundo, sus comunidades y en sí mismos.",
+        "description": "Sitio institucional de Rotary Puerto Banús. Comunica misión, actividades y convocatoria a la comunidad.",
         "image": "rotary.webp",
         "url": "https://rotarypuertobanus.es/",
         "repo": "#",
@@ -659,11 +791,17 @@
           "community",
           "friends",
           "leaders"
+        ],
+        "architecture": "Laravel · Vue · sitio institucional.",
+        "contributions": [
+          "Presencia web institucional",
+          "Estructura de contenidos comunitarios",
+          "Canal de contacto y difusión"
         ]
       },
       {
         "name": "Holiday Golf",
-        "description": "Holiday Golf es una empresa dedicada a la venta de productos de golf, con el objetivo de generar una fuente de ingresos para el sector de venta de productos de golf.",
+        "description": "eCommerce / vitrina digital para productos de golf. Canal de venta y difusión del catálogo de la marca.",
         "image": "holiday-golf.webp",
         "url": "https://holidaygolf.com/",
         "repo": "#",
@@ -687,11 +825,17 @@
           "commerce",
           "products",
           "sales"
+        ],
+        "architecture": "Laravel · Vue · eCommerce / catálogo.",
+        "contributions": [
+          "Catálogo digital de productos",
+          "Flujos de venta online",
+          "Presencia comercial de marca"
         ]
       },
       {
         "name": "Linklaim",
-        "description": "Linklaim es una empresa con sede en USA dedicada a referir abogados y clinicas a casos de accidentes y negligencias médicas.",
+        "description": "Plataforma USA para referir abogados y clínicas en casos de accidentes y negligencia médica. Optimiza captación y gestión de leads legales.",
         "image": "linklaim.webp",
         "url": "https://linklaim.com/",
         "repo": "#",
@@ -715,11 +859,17 @@
           "clinic",
           "lead",
           "gestion"
+        ],
+        "architecture": "Laravel · Vue · MariaDB · CRM de leads legales.",
+        "contributions": [
+          "Flujos de evaluación y referidos",
+          "Gestión de leads abogado/clínica",
+          "Base de producto para conversión legal"
         ]
       },
       {
         "name": "Townshend",
-        "description": "Townshend, una firma de abogados dedicada a la gestion de casos entre clientes y transportistas.",
+        "description": "Sistema de gestión de casos para firma legal: clientes y transportistas. Centraliza seguimiento y operación de expedientes.",
         "image": "townshend.webp",
         "url": "https://gestioncasostownshend.com/",
         "repo": "#",
@@ -743,11 +893,17 @@
           "auto",
           "lead",
           "gestion"
+        ],
+        "architecture": "Laravel · Vue · MariaDB · gestión de casos.",
+        "contributions": [
+          "Gestión de casos cliente–transportista",
+          "Flujos operativos de expediente",
+          "Panel de seguimiento legal"
         ]
       },
       {
         "name": "702-sport",
-        "description": "702-sport es una empresa dedicada a la venta de productos deportivos, con el objetivo de generar una fuente de ingresos.",
+        "description": "Aplicación de gestión productiva para costurería deportiva. Controla planillas, materiales y operación de producción de prendas.",
         "image": "702-sport.webp",
         "url": "https://planillacostureria.702-sport.com/",
         "repo": "#",
@@ -771,11 +927,17 @@
           "ropa",
           "tela",
           "gestion"
+        ],
+        "architecture": "Laravel · Vue · MariaDB · producción / planillas.",
+        "contributions": [
+          "Planillas de costurería",
+          "Control operativo de producción",
+          "Digitalización del flujo de taller"
         ]
       },
       {
         "name": "Prime Home Fix LLC",
-        "description": "Expertos en limpieza y mantenimiento del hogar altamente calificados. Ofrecemos servicios confiables del hogar en Chicago.",
+        "description": "Sitio de servicios de limpieza y mantenimiento del hogar en Chicago. Canal de captación y presentación de oferta de servicios.",
         "image": "prime-home-fix.webp",
         "url": "https://primehomefixllc.com/",
         "repo": "#",
@@ -799,11 +961,17 @@
           "experts",
           "gutter",
           "services"
+        ],
+        "architecture": "WordPress · Elementor · MariaDB.",
+        "contributions": [
+          "Landing comercial de servicios",
+          "Estructura de oferta y contacto",
+          "Presencia local orientada a leads"
         ]
       },
       {
         "name": "Awore CL",
-        "description": "Somos una marca chilena especializada en la fabricación de muebles y decoración a medida, con la misión de ayudarte a transformar tu hogar.",
+        "description": "Marca chilena de muebles y decoración a medida. Sitio para mostrar catálogo, servicios y captar pedidos personalizados.",
         "image": "awore.webp",
         "url": "https://awore.cl/",
         "repo": "#",
@@ -827,11 +995,17 @@
           "muebles",
           "servicios",
           "hogar"
+        ],
+        "architecture": "WordPress · Elementor · MariaDB.",
+        "contributions": [
+          "Vitrina de productos y servicios",
+          "Experiencia de marca a medida",
+          "Canal de contacto comercial"
         ]
       },
       {
         "name": "Fiduprevisora",
-        "description": "Desarrollo y evolución de la plataforma digital de Fiduprevisora S.A. (LinkTIC): arquitectura con Laravel, contenedores Docker, pipelines CI/CD y despliegue en AWS para entornos seguros y escalables.",
+        "description": "Plataforma digital fiduciaria (Fiduprevisora S.A. / LinkTIC). Soporte a procesos seguros, escalables y operativos en entorno financiero.",
         "image": "fiduprevisora.webp",
         "url": "https://fidu-dev.linktic.com/",
         "repo": "#",
@@ -860,11 +1034,17 @@
           "cloud",
           "devops",
           "plataforma"
+        ],
+        "architecture": "Laravel · Docker · CI/CD · AWS.",
+        "contributions": [
+          "Evolución backend y APIs productivas",
+          "Contenerización y pipelines CI/CD",
+          "Despliegue y operación en AWS"
         ]
       },
       {
         "name": "Klaims",
-        "description": "Plataforma web de KLAIMS.com para conectar a personas tras un accidente con abogados y clínicas especializadas: formularios de evaluación, flujos de contacto y experiencia enfocada en conversión y confianza.",
+        "description": "Plataforma web que conecta personas tras un accidente con abogados y clínicas. Formularios de evaluación, contacto y experiencia orientada a conversión.",
         "image": "klaims.webp",
         "url": "https://klaims.com/",
         "repo": "#",
@@ -897,6 +1077,12 @@
           "compensacion",
           "landing",
           "plataforma"
+        ],
+        "architecture": "Laravel · Vue · Docker · AWS · CI/CD.",
+        "contributions": [
+          "Flujos de evaluación y contacto",
+          "Backend/API y frontend de conversión",
+          "Entrega continua con Docker, CI/CD y AWS"
         ]
       }
     ]
