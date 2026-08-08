@@ -12,21 +12,21 @@ export const motionEase = {
 } as const;
 
 export const motionDur = {
-  hero: 1.2,
-  reveal: 0.95,
-  word: 0.9,
-  line: 0.85,
-  micro: 0.35,
-  magnetic: 0.45,
-  filter: 0.55,
-  case: 0.85,
+  hero: 0.85,
+  reveal: 0.75,
+  word: 0.7,
+  line: 0.55,
+  micro: 0.3,
+  magnetic: 0.35,
+  filter: 0.45,
+  case: 0.65,
 } as const;
 
-/** Lenis inercial pero estable (menos lag vs scrub). */
+/** Lenis más ágil: menos sensación de “atrasado”. */
 export const motionLenis = {
-  duration: 1.55,
-  wheelMultiplier: 0.85,
-  touchMultiplier: 1.0,
+  duration: 1.15,
+  wheelMultiplier: 0.95,
+  touchMultiplier: 1.05,
   easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
 } as const;
 

@@ -23,7 +23,7 @@ const goTo = async (hash: string) => {
   }
   scrollTo(hash.startsWith("#") ? hash : `#${hash}`, {
     offset: -88,
-    duration: 1.35,
+    duration: 1.05,
   });
 };
 </script>
@@ -35,9 +35,7 @@ const goTo = async (hash: string) => {
     class="hero relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-28 md:px-10"
   >
     <div class="hero-atmosphere pointer-events-none absolute inset-0" aria-hidden="true">
-      <ClientOnly>
-        <HeroNebula />
-      </ClientOnly>
+      <HeroNebula />
       <div class="hero-atmosphere__veil absolute inset-0"></div>
     </div>
 
