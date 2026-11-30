@@ -1004,6 +1004,57 @@
         ]
       },
       {
+        "name": "Luppro",
+        "description": "Red social de publicidad y recompensas en Venezuela: los usuarios monetizan su atención y los anunciantes pagan por resultados. Más de 322 mil clientes registrados, con API, web y app móvil en producción y expansión multipaís a Brasil.",
+        "image": "luppro.webp",
+        "url": "https://luppro.com/",
+        "repo": "#",
+        "year": "2026",
+        "tecnologies": [
+          {
+            "category": "Laravel",
+            "clase": "danger"
+          },
+          {
+            "category": "React",
+            "clase": "info"
+          },
+          {
+            "category": "AWS",
+            "clase": "warning"
+          },
+          {
+            "category": "Docker",
+            "clase": "info"
+          },
+          {
+            "category": "CI/CD",
+            "clase": "success"
+          },
+          {
+            "category": "API",
+            "clase": "success"
+          }
+        ],
+        "tags": [
+          "red social",
+          "publicidad",
+          "recompensas",
+          "multipais",
+          "tiempo real",
+          "cloud"
+        ],
+        "architecture": "Laravel · React · React Native (Expo) · WebSockets (Reverb) · AWS ECS Fargate, Aurora y SQS · una célula por país.",
+        "contributions": [
+          "Arquitectura multipaís: una base de código y una célula por país (Venezuela y Brasil) con la misma imagen",
+          "Pesca en vivo en tiempo real con WebSockets y antibot; pruebas de carga y estrés a 100 mil usuarios",
+          "Infraestructura en AWS (ECS Fargate, Aurora, colas SQS, alarmas) y deploy automático en paralelo por célula",
+          "Pagos con pago móvil R4, facturación fiscal LEsys y tienda con LupproPoints",
+          "Internacionalización es/pt-BR (más de 19 mil textos), CPF/CNPJ y geografía del IBGE",
+          "Asistente de soporte con IA (RAG sobre Bedrock), portal de anunciantes y CRM de vendedores"
+        ]
+      },
+      {
         "name": "Fiduprevisora",
         "description": "Plataforma digital fiduciaria (Fiduprevisora S.A. / LinkTIC). Soporte a procesos seguros, escalables y operativos en entorno financiero.",
         "image": "fiduprevisora.webp",

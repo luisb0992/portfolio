@@ -11,12 +11,20 @@ export type ExperienceItem = {
 /** Orden cronológico inverso según LinkedIn (luisandev). */
 export const experienceItems: ExperienceItem[] = [
   {
+    id: "luppro",
+    company: "Luppro",
+    roleKey: "exp_luppro_role",
+    periodKey: "exp_luppro_period",
+    descriptionKey: "exp_luppro_desc",
+    current: true,
+    stack: ["Laravel", "React", "AWS", "WebSockets"],
+  },
+  {
     id: "linktic",
     company: "LinkTIC",
     roleKey: "exp_linktic_role",
     periodKey: "exp_linktic_period",
     descriptionKey: "exp_linktic_desc",
-    current: true,
     stack: ["Laravel", "Docker", "CI/CD", "AWS"],
   },
   {
