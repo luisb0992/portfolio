@@ -9,7 +9,6 @@ import { reactive } from "vue";
 import type { Links } from "../Types/common/common";
 
 export default reactive<Links>({
-  //   cv: "https://drive.google.com/file/d/16UqBG72RKScikdxpZAax6-6sZvtete7A/view?usp=drive_link",
-  // cv: "https://drive.google.com/file/d/1NQAevDS6X4fUw6t66icJLDxVZjAsiHNJ/view?usp=drive_link",
-  cv: "https://drive.google.com/file/d/1hlf2nsDkiUV5dFh5wvAeo56VAviC0m-d/view?usp=drive_link",
+  /** PDF servido por el propio sitio (src/public/assets/cv). Reemplazar el archivo para actualizar el CV. */
+  cv: "/assets/cv/Luis-Annunziato-CV.pdf",
 });

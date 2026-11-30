@@ -92,8 +92,8 @@ const goTo = async (hash: string) => {
         </a>
         <a
           :href="links.cv"
-          target="_blank"
-          rel="noopener noreferrer"
+          download="Luis-Annunziato-CV.pdf"
+          type="application/pdf"
           class="hero-btn hero-btn--ghost hero-cta--magnetic inline-flex w-full items-center justify-center gap-2 rounded-md border border-gray-600 bg-transparent px-7 py-3.5 text-base font-medium text-gray-100 transition-colors duration-300 hover:border-sky-400 hover:text-white sm:w-auto"
         >
           <font-awesome-icon icon="fa-solid fa-file-lines" class="fa-fw" />
