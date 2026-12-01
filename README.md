@@ -1,12 +1,12 @@
 # LuisAnDev — Portfolio
 
-Portfolio personal de Luis Annunziato (Full Stack Developer), con Nuxt 3 (SSR/SSG), Tailwind CSS y GSAP.
+Portfolio personal de Luis Annunziato (Full Stack Developer), con Nuxt 3 (SSR/SSG) y Tailwind CSS. Motion ligero 100% nativo (CSS + un `IntersectionObserver`), sin librerías de animación.
 
 ## Stack
 
 - Nuxt 3 + Vue 3 + TypeScript
-- Tailwind CSS 3
-- GSAP + SplitType + Lenis (smooth scroll)
+- Tailwind CSS 3 (tokens semánticos por tema en `src/assets/css/tailwind.css`)
+- Bricolage Grotesque (variable, autoalojada vía Fontsource)
 - `@nuxtjs/sitemap` (SEO)
 - Font Awesome
 
@@ -31,11 +31,11 @@ npm run format
 
 ## Estructura
 
-- `src/pages/index.vue` — home (hero, experiencia, proyectos, skills, contacto)
+- `src/pages/index.vue` — home (hero con dos puertas, proyectos, experiencia, stack, contacto)
 - `src/pages/proyecto/[slug].vue` — case study
 - `src/public/` — assets estáticos + `robots.txt`
 - `src/API/DB/` — datos de proyectos (ES / US)
-- `src/composables/` — animaciones GSAP
+- `src/plugins/reveal.ts` — directiva `v-reveal` (entrada al hacer scroll)
 - `src/lang/` — i18n ES/US
 
 ## Deploy

@@ -1,18 +1,15 @@
 <script setup lang="ts">
-import { inject, ref } from "vue";
-import SectionDecor from "@/components/SectionDecor.vue";
+import { inject } from "vue";
+import ArrowIcon from "@/components/ArrowIcon.vue";
 import { lang } from "@/lang/config";
 import { findProjectBySlug } from "@/utils/projects";
 import { projectSlug } from "@/utils/slug";
-import { useCaseEntrance } from "@/composables/useCaseEntrance";
 
 const route = useRoute();
 const router = useRouter();
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl as string;
 const trans: any = inject("trans");
-const caseRoot = ref<HTMLElement | null>(null);
-useCaseEntrance(caseRoot);
 
 const backToProjects = async () => {
   await router.push({ path: "/", hash: "#projects" });
@@ -83,135 +80,119 @@ useHead({
 </script>
 
 <template>
-  <main id="main" class="text-gray-200">
-    <article ref="caseRoot" class="relative overflow-hidden">
-      <SectionDecor variant="a" />
-      <div class="relative container mx-auto px-6 py-16 md:py-24">
+  <main id="main">
+    <article class="ground">
+      <div class="container-page pb-20 pt-8 md:pb-28 md:pt-12">
         <button
           type="button"
-          data-case-back
-          class="mb-10 inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-logo-light-blue"
+          class="hero-rise arrow-link mb-10 !text-muted hover:!text-strong md:mb-14"
+          style="--i: 0"
           @click="backToProjects"
         >
-          ← {{ trans("backToProjects") }}
+          <ArrowIcon class="rotate-180" />
+          {{ trans("backToProjects") }}
         </button>
 
-        <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-          <div>
-            <p
-              data-case-year
-              class="mb-3 text-sm font-semibold tracking-[0.3em] text-sky-300/90 uppercase"
+        <header class="max-w-4xl">
+          <h1
+            class="text-[2.75rem] font-bold leading-[0.97] tracking-[-0.03em] sm:text-6xl lg:text-7xl"
+          >
+            <span class="hero-line" style="--i: 0">
+              <span>{{ project.name }}</span>
+            </span>
+          </h1>
+          <p
+            class="hero-rise mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl"
+            style="--i: 1"
+          >
+            {{ project.description }}
+          </p>
+          <div
+            class="hero-rise mt-8 flex flex-col gap-3 sm:flex-row"
+            style="--i: 2"
+          >
+            <a
+              v-if="project.url"
+              :href="project.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
             >
-              {{ project.year }}
-            </p>
-            <h1
-              data-case-title
-              class="text-4xl font-bold tracking-tight text-white md:text-5xl"
+              {{ trans("visitarSitio") }}
+              <ArrowIcon class="-rotate-45" />
+            </a>
+            <a
+              v-if="project.repo && project.repo !== '#'"
+              :href="project.repo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
             >
-              {{ project.name }}
-            </h1>
-            <span
-              class="mt-5 mb-1 block h-px w-16 bg-gradient-to-r from-sky-400 to-transparent"
-            ></span>
-            <p
-              data-case-body
-              class="mt-6 max-w-2xl text-lg leading-relaxed text-gray-400"
-            >
-              {{ project.description }}
-            </p>
+              {{ trans("visitarRepo") }}
+            </a>
+          </div>
+        </header>
 
-            <p
-              v-if="project.architecture"
-              data-case-body
-              class="mt-5 max-w-2xl text-sm leading-relaxed text-gray-300"
-            >
-              <span class="font-semibold tracking-wide text-sky-300/90 uppercase">
-                {{ trans("architecture") }}:
-              </span>
-              {{ project.architecture }}
-            </p>
+        <div
+          class="project-vt hero-rise mt-12 overflow-hidden rounded-media border hairline bg-surface md:mt-16"
+          style="--i: 3"
+          :style="{ viewTransitionName: transitionName }"
+        >
+          <img
+            :src="`/assets/img/projects/${project.image}`"
+            :alt="project.name"
+            class="aspect-[4/3] w-full object-cover md:aspect-[16/9]"
+            width="1200"
+            height="675"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
 
-            <div class="mt-8 flex flex-wrap gap-2">
-              <span
-                v-for="(tec, index) in project.tecnologies"
-                :key="index"
-                data-case-chip
-                class="rounded-md border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-gray-200"
-              >
+        <div class="ruled mt-14 md:mt-20">
+          <div class="grid gap-x-12 gap-y-4 py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:py-9">
+            <h2 class="text-2xl font-bold tracking-[-0.02em]">{{ trans("ano") }}</h2>
+            <p class="text-lg font-semibold tabular-nums text-strong">{{ project.year }}</p>
+          </div>
+
+          <div class="grid gap-x-12 gap-y-4 py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:py-9">
+            <h2 class="text-2xl font-bold tracking-[-0.02em]">{{ trans("stackLabel") }}</h2>
+            <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+              <li v-for="(tec, index) in project.tecnologies" :key="index" class="chip">
                 {{ tec.category }}
-              </span>
-            </div>
-
-            <div
-              v-if="project.contributions?.length || project.tags?.length"
-              data-case-body
-              class="mt-8"
-            >
-              <h2
-                class="mb-3 text-sm font-semibold tracking-[0.2em] text-gray-400 uppercase"
-              >
-                {{ trans("highlights") }}
-              </h2>
-              <ul
-                v-if="project.contributions?.length"
-                class="max-w-2xl list-disc space-y-2 pl-5 text-base leading-relaxed text-gray-300"
-              >
-                <li
-                  v-for="item in project.contributions"
-                  :key="item"
-                >
-                  {{ item }}
-                </li>
-              </ul>
-              <ul v-else class="flex flex-wrap gap-2">
-                <li
-                  v-for="tag in project.tags"
-                  :key="tag"
-                  class="rounded-full bg-sky-600/15 px-3 py-1 text-sm text-sky-200"
-                >
-                  {{ tag }}
-                </li>
-              </ul>
-            </div>
-
-            <div
-              data-case-actions
-              class="mt-10 flex flex-col gap-3 sm:flex-row"
-            >
-              <a
-                v-if="project.url"
-                :href="project.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center rounded-md bg-sky-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-sky-500"
-              >
-                {{ trans("visitarSitio") }}
-              </a>
-              <a
-                v-if="project.repo && project.repo !== '#'"
-                :href="project.repo"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center rounded-md border border-gray-600 px-6 py-3 font-medium text-gray-100 transition-colors hover:border-sky-400"
-              >
-                {{ trans("visitarRepo") }}
-              </a>
-            </div>
+              </li>
+            </ul>
           </div>
 
           <div
-            class="project-vt overflow-hidden rounded-xl border border-white/10 bg-personal-dark-gray-blue-1"
-            :style="{ viewTransitionName: transitionName }"
+            v-if="project.architecture"
+            class="grid gap-x-12 gap-y-4 py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:py-9"
           >
-            <img
-              :src="`/assets/img/projects/${project.image}`"
-              :alt="project.name"
-              class="aspect-[4/3] w-full object-cover"
-              width="800"
-              height="600"
-              loading="eager"
-              decoding="async"
-            />
+            <h2 class="text-2xl font-bold tracking-[-0.02em]">{{ trans("architecture") }}</h2>
+            <p class="max-w-3xl text-lg leading-relaxed text-muted">
+              {{ project.architecture }}
+            </p>
+          </div>
+
+          <div
+            v-if="project.contributions?.length || project.tags?.length"
+            class="grid gap-x-12 gap-y-4 py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:py-9"
+          >
+            <h2 class="text-2xl font-bold tracking-[-0.02em]">{{ trans("highlights") }}</h2>
+            <ul
+              v-if="project.contributions?.length"
+              class="m-0 max-w-3xl list-disc space-y-3 pl-5 text-lg leading-relaxed text-muted marker:text-accent-ink"
+            >
+              <li v-for="item in project.contributions" :key="item">
+                {{ item }}
+              </li>
+            </ul>
+            <ul v-else class="m-0 flex list-none flex-wrap gap-2 p-0">
+              <li v-for="tag in project.tags" :key="tag" class="chip">
+                {{ tag }}
+              </li>
+            </ul>
           </div>
         </div>
       </div>

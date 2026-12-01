@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T21:55:00.000Z",
+  "title": "Design System: LuisAnDev Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "brand-violet": { "role": "primary", "displayName": "Campo Violeta de Marca", "canonical": "#4733cc", "tonalRamp": ["#150c47", "#241a7e", "#3426a8", "#4733cc", "#6a58e0", "#8f82ec", "#bab2f5", "#e4e0fb"] },
+      "signal-blue": { "role": "secondary", "displayName": "Azul de Acción", "canonical": "#0498f4", "tonalRamp": ["#021f3a", "#04375f", "#035a99", "#0498f4", "#3aaefa", "#7ac8fc", "#b5defd", "#e3f3fe"] },
+      "signal-blue-ink-night": { "role": "secondary", "displayName": "Tinta Azul Legible (oscuro)", "canonical": "#4db7fa", "tonalRamp": ["#04243f", "#075a92", "#0b86d8", "#2fa5f2", "#4db7fa", "#82cefc", "#b9e3fd", "#e6f5fe"] },
+      "signal-blue-ink-lavender": { "role": "secondary", "displayName": "Tinta Azul Legible (claro)", "canonical": "#0369a1", "tonalRamp": ["#03223a", "#034a73", "#0369a1", "#0a86c9", "#3fa6dd", "#7cc3ea", "#b8dff4", "#e5f3fa"] },
+      "signal-on": { "role": "secondary", "displayName": "Tinta sobre Azul", "canonical": "#04111f", "tonalRamp": ["#04111f", "#0a2236", "#123650", "#1f4f72", "#3a7098", "#6a97b9", "#a2bfd4", "#d9e5ee"] },
+      "night-base": { "role": "neutral", "displayName": "Noche Base", "canonical": "#160226", "tonalRamp": ["#160226", "#1f0a32", "#26133c", "#341e50", "#4d3670", "#7a679a", "#b0a6ca", "#e8e3f5"] },
+      "night-raised": { "role": "neutral", "displayName": "Noche Elevada", "canonical": "#1f0a32", "tonalRamp": ["#160226", "#1f0a32", "#2a1642", "#38275a", "#54427c", "#7f6da0", "#b4a9cd", "#e8e3f5"] },
+      "night-surface": { "role": "neutral", "displayName": "Noche Superficie", "canonical": "#26133c", "tonalRamp": ["#160226", "#1f0a32", "#26133c", "#341e50", "#4a3569", "#6e5c8d", "#a79ac3", "#e0daf0"] },
+      "night-surface-hi": { "role": "neutral", "displayName": "Noche Superficie Alta", "canonical": "#341e50", "tonalRamp": ["#1f0a32", "#26133c", "#2d1747", "#341e50", "#4b3568", "#6b5a88", "#a095bc", "#dcd5ec"] },
+      "night-ink": { "role": "neutral", "displayName": "Tinta Nocturna", "canonical": "#e8e3f5", "tonalRamp": ["#341e50", "#56467a", "#7e709f", "#a89cc2", "#c6bddc", "#dbd4ec", "#e8e3f5", "#f6f3fb"] },
+      "night-ink-strong": { "role": "neutral", "displayName": "Tinta Fuerte", "canonical": "#ffffff", "tonalRamp": ["#c9c1dc", "#d6cfe6", "#e2dcef", "#ece8f6", "#f3f0fa", "#f8f6fc", "#fcfbfe", "#ffffff"] },
+      "night-ink-muted": { "role": "neutral", "displayName": "Tinta Atenuada", "canonical": "#b0a6ca", "tonalRamp": ["#3b2d58", "#594a7a", "#7a6a9b", "#9689b5", "#b0a6ca", "#c6bedb", "#dcd6ea", "#efecf6"] },
+      "lavender-base": { "role": "neutral", "displayName": "Lavanda Base", "canonical": "#f6f3fb", "tonalRamp": ["#7d6f98", "#9d91b4", "#b9afcd", "#d0c8de", "#e2dcec", "#ece7f4", "#f6f3fb", "#fbf9fe"] },
+      "lavender-raised": { "role": "neutral", "displayName": "Blanco Elevado", "canonical": "#ffffff", "tonalRamp": ["#d3cce2", "#dfd9ea", "#e9e4f1", "#f1eef7", "#f6f3fb", "#faf8fd", "#fdfcfe", "#ffffff"] },
+      "lavender-surface-hi": { "role": "neutral", "displayName": "Lavanda Superficie Alta", "canonical": "#ebe4f6", "tonalRamp": ["#8c7eaa", "#a99dc1", "#c2b8d6", "#d5cde4", "#e0d8ee", "#ebe4f6", "#f3eefa", "#faf7fd"] },
+      "lavender-ink": { "role": "neutral", "displayName": "Tinta Lavanda", "canonical": "#342a4a", "tonalRamp": ["#19022d", "#241a3a", "#342a4a", "#4b4262", "#6a6182", "#8d85a3", "#b5aec6", "#dedaea"] },
+      "lavender-ink-strong": { "role": "neutral", "displayName": "Tinta Lavanda Fuerte", "canonical": "#19022d", "tonalRamp": ["#0d0118", "#19022d", "#2a1342", "#3e2b5a", "#5d4a7c", "#8272a0", "#b0a4c6", "#dcd5ea"] },
+      "lavender-ink-muted": { "role": "neutral", "displayName": "Tinta Lavanda Atenuada", "canonical": "#5f5675", "tonalRamp": ["#2d2540", "#413758", "#5f5675", "#7a718f", "#968da9", "#b4adc4", "#d1cddb", "#ece9f2"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titular del hero y de la página de caso; segunda línea en tinta atenuada con entrada enmascarada por líneas." },
+      "contact": { "displayName": "Contact", "purpose": "Titular de la sección de contacto sobre el campo violeta; el correo usa clamp(1.65rem, 5.2vw, 4.5rem)." },
+      "headline": { "displayName": "Headline", "purpose": "Título de cada section-head, a la izquierda de la bajada." },
+      "title": { "displayName": "Title", "purpose": "Títulos de puertas y de casos destacados (hasta 3rem en el caso principal)." },
+      "stack-core": { "displayName": "Stack Core", "purpose": "Tecnologías núcleo de cada grupo en Habilidades: 2.25rem móvil, 3.75rem desde md, en línea corrida y tinta fuerte; el resto del grupo va en cuerpo atenuado." },
+      "subtitle": { "displayName": "Subtitle", "purpose": "Roles de Experiencia y filas del índice." },
+      "body": { "displayName": "Body", "purpose": "Párrafo base y descripciones, en la misma familia, con cifras tabulares en años." },
+      "label": { "displayName": "Label", "purpose": "Navegación, chips, selects y botones; sin mayúsculas forzadas." }
+    },
+    "shadows": [
+      { "name": "shadow-media-night", "value": "0 24px 48px -28px rgb(0 0 0 / 0.7)", "purpose": "Capturas de proyecto y vista previa del índice en tema oscuro." },
+      { "name": "shadow-media-lavender", "value": "0 24px 48px -30px rgb(25 2 45 / 0.35)", "purpose": "Capturas de proyecto y vista previa del índice en tema claro." },
+      { "name": "header-glass", "value": "background: rgb(22 2 38 / 0.82); backdrop-filter: blur(14px) saturate(1.2)", "purpose": "Cabecera sticky; en claro el fondo es rgb(246 243 251 / 0.86)." },
+      { "name": "ground-glow", "value": "radial-gradient(60rem 36rem at 12% -8%, rgb(71 51 204 / 0.32), transparent 70%), radial-gradient(48rem 30rem at 100% 8%, rgb(4 152 244 / 0.12), transparent 70%)", "purpose": "Resplandor de fondo del hero y de la página de caso; 0.14 y 0.08 en tema claro." },
+      { "name": "door-spotlight", "value": "radial-gradient(26rem circle at var(--mx) var(--my), rgb(255 255 255 / 0.16), transparent 60%)", "purpose": "Foco de luz que sigue al puntero en la puerta de marca; azul 0.18 en la puerta plana." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Única curva del sistema para entradas, hover de puertas, flechas y subrayados." },
+      { "name": "hero-line-up", "value": "800ms, 90ms de escalón, translateY(108%) a 0", "purpose": "Líneas del titular enmascaradas; una sola vez, CSS puro." },
+      { "name": "rise", "value": "700ms (hero) / 750ms (scroll), translateY(18px) + opacity, escalón 60ms / 70ms", "purpose": "Bloques de hero y directiva v-reveal (un IntersectionObserver, hasta 6 pasos)." },
+      { "name": "reveal-fade", "value": "1s ease, opacity 0 a 1 (sin translate)", "purpose": "Modificador v-reveal.fade: solo opacidad, para variar el ritmo en bloques grandes como las filas de Habilidades." },
+      { "name": "view-transition", "value": "400ms raíz / 500ms grupos", "purpose": "Transición entre home y página de caso." },
+      { "name": "scroll-progress", "value": "animation-timeline: scroll(root block), scaleX 0 a 1", "purpose": "Barra de lectura de 2px en azul de acción, sin JS." },
+      { "name": "state-hover", "value": "200ms ease (color), 300 a 500ms ease-out (transform)", "purpose": "Respuesta de botones, enlaces y chips." },
+      { "name": "reduced-motion", "value": "animation y transition a 0.01ms, v-reveal visible", "purpose": "Respeta prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "container", "value": "1200px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción única en azul de acción: Contáctame en cabecera, Ver sitio en casos.",
+      "html": "<button class=\"ds-btn-primary\">Contáctame</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 8px; background: rgb(var(--accent, 4 152 244)); color: rgb(var(--accent-on, 4 17 31)); font-family: \"Bricolage Grotesque Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: filter 0.2s ease-out, transform 0.2s ease-out; } .ds-btn-primary:hover { filter: brightness(1.1); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid rgb(var(--accent, 4 152 244)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Botón fantasma",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acción secundaria con borde fino; el hover lo pasa a azul.",
+      "html": "<button class=\"ds-btn-ghost\">Ver repositorio</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 1px solid rgb(var(--line, 255 255 255) / 0.2); border-radius: 8px; background: transparent; color: rgb(var(--ink-strong, 255 255 255)); font-family: \"Bricolage Grotesque Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: border-color 0.2s ease-out, color 0.2s ease-out; } .ds-btn-ghost:hover { border-color: rgb(var(--accent, 4 152 244)); color: rgb(var(--accent-ink, 77 183 250)); } .ds-btn-ghost:focus-visible { outline: 2px solid rgb(var(--accent, 4 152 244)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chip de dato",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Etiqueta de dato (stack de una experiencia, tecnologías de un caso): borde fino, radio 6px, 14px en 500, sin relleno.",
+      "html": "<ul class=\"ds-chip-list\"><li class=\"ds-chip\">Laravel</li><li class=\"ds-chip\">Vue 3</li><li class=\"ds-chip\">AWS</li></ul>",
+      "css": ".ds-chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-chip { display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid rgb(var(--line, 255 255 255) / 0.15); border-radius: 6px; color: rgb(var(--ink, 232 227 245)); font-family: \"Bricolage Grotesque Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; line-height: 1; }"
+    },
+    {
+      "name": "Select de filtro",
+      "kind": "input",
+      "refersTo": "filter-select",
+      "description": "Filtro de proyectos por tecnología y año; borde fino que se vuelve azul en hover.",
+      "html": "<select class=\"ds-filter\"><option>Tecnología</option><option>Laravel</option><option>Vue</option></select>",
+      "css": ".ds-filter { min-height: 44px; padding: 8px 36px 8px 14px; border: 1px solid rgb(var(--line, 255 255 255) / 0.2); border-radius: 8px; background-color: rgb(var(--surface, 38 19 60)); background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23857d9c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E\"); background-repeat: no-repeat; background-position: right 0.85rem center; appearance: none; color: rgb(var(--ink, 232 227 245)); font-family: \"Bricolage Grotesque Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: border-color 0.2s ease-out; } .ds-filter:hover { border-color: rgb(var(--accent, 4 152 244)); } .ds-filter:focus-visible { outline: 2px solid rgb(var(--accent, 4 152 244)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Enlace de navegación",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Enlace de cabecera con subrayado azul que crece de izquierda a derecha en hover y estado activo.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\">Proyectos</a><a class=\"ds-nav-link is-active\" href=\"#\">Trayectoria</a><a class=\"ds-nav-link\" href=\"#\">Stack</a><a class=\"ds-nav-link\" href=\"#\">Contacto</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; } .ds-nav-link { position: relative; padding: 8px 12px; color: rgb(var(--ink-muted, 176 166 202)); font-family: \"Bricolage Grotesque Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: color 0.2s ease; } .ds-nav-link::after { content: \"\"; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px; background: rgb(var(--accent, 4 152 244)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-link:hover, .ds-nav-link.is-active { color: rgb(var(--ink-strong, 255 255 255)); } .ds-nav-link:hover::after, .ds-nav-link.is-active::after { transform: scaleX(1); } .ds-nav-link:focus-visible { outline: 2px solid rgb(var(--accent, 4 152 244)); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Puerta de marca",
+      "kind": "card",
+      "refersTo": "door-brand",
+      "description": "Puerta 1 del hero (equipos que contratan): campo de violeta de marca con texto blanco, chips de acción en píldora y botón circular de flecha.",
+      "html": "<article class=\"ds-door ds-door-brand\"><div><h2 class=\"ds-door-title\">Estoy buscando un equipo senior</h2><p class=\"ds-door-copy\">Trayectoria, stack y CV de una página.</p></div><div class=\"ds-door-foot\"><ul class=\"ds-door-chips\"><li><a class=\"ds-door-chip\" href=\"#\">CV de 1 página</a></li><li><a class=\"ds-door-chip\" href=\"#\">LinkedIn</a></li></ul><span class=\"ds-door-go\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m13 6 6 6-6 6\"/></svg></span></div></article>",
+      "css": ".ds-door { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 17rem; padding: 28px 32px; overflow: hidden; border-radius: 16px; font-family: \"Bricolage Grotesque Variable\", ui-sans-serif, system-ui, sans-serif; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-door-brand { background: rgb(var(--brand, 71 51 204)); color: #fff; } .ds-door-brand::before { content: \"\"; position: absolute; inset: 0; opacity: 0; background: radial-gradient(26rem circle at 50% 0%, rgb(255 255 255 / 0.16), transparent 60%); transition: opacity 0.4s ease; } .ds-door-brand:hover::before { opacity: 1; } .ds-door-title { max-width: 15ch; margin: 0; color: #fff; font-size: 2.5rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; } .ds-door-copy { max-width: 24rem; margin: 16px 0 0; color: #fff; font-size: 1.0625rem; line-height: 1.6; } .ds-door-foot { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; } .ds-door-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-door-chip { display: inline-flex; align-items: center; min-height: 36px; padding: 5px 15px; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 999px; color: #fff; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; } .ds-door-chip:hover { background: #fff; color: rgb(var(--brand, 71 51 204)); } .ds-door-chip:focus-visible { outline: 2px solid #fff; outline-offset: 3px; } .ds-door-go { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 999px; background: #fff; color: rgb(var(--brand, 71 51 204)); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-door:hover .ds-door-go { transform: translate3d(4px, -4px, 0) rotate(-45deg); }"
+    },
+    {
+      "name": "Puerta plana",
+      "kind": "card",
+      "refersTo": "door-plain",
+      "description": "Puerta 2 del hero (clientes y startups): superficie con borde fino, apoyo atenuado y botón circular azul.",
+      "html": "<article class=\"ds-door ds-door-plain\"><div><h2 class=\"ds-door-title\">Tengo un producto por construir</h2><p class=\"ds-door-copy\">34 casos reales en producción.</p></div><div class=\"ds-door-foot\"><ul class=\"ds-door-chips\"><li><a class=\"ds-door-chip\" href=\"#\">Escríbeme</a></li><li><a class=\"ds-door-chip\" href=\"#\">WhatsApp</a></li></ul><span class=\"ds-door-go\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m13 6 6 6-6 6\"/></svg></span></div></article>",
+      "css": ".ds-door { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 17rem; padding: 28px 32px; overflow: hidden; border-radius: 16px; font-family: \"Bricolage Grotesque Variable\", ui-sans-serif, system-ui, sans-serif; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease; } .ds-door-plain { background: rgb(var(--surface, 38 19 60)); border: 1px solid rgb(var(--line, 255 255 255) / 0.12); } .ds-door-plain:hover { border-color: rgb(var(--accent, 4 152 244) / 0.6); } .ds-door-title { max-width: 15ch; margin: 0; color: rgb(var(--ink-strong, 255 255 255)); font-size: 2.5rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; } .ds-door-copy { max-width: 24rem; margin: 16px 0 0; color: rgb(var(--ink-muted, 176 166 202)); font-size: 1.0625rem; line-height: 1.6; } .ds-door-foot { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; } .ds-door-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-door-chip { display: inline-flex; align-items: center; min-height: 36px; padding: 5px 15px; border: 1px solid rgb(var(--line, 255 255 255) / 0.22); border-radius: 999px; color: rgb(var(--ink, 232 227 245)); font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; } .ds-door-chip:hover { border-color: rgb(var(--accent, 4 152 244)); background: rgb(var(--accent, 4 152 244)); color: rgb(var(--accent-on, 4 17 31)); } .ds-door-chip:focus-visible { outline: 2px solid rgb(var(--accent, 4 152 244)); outline-offset: 3px; } .ds-door-go { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 999px; background: rgb(var(--accent, 4 152 244)); color: rgb(var(--accent-on, 4 17 31)); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-door:hover .ds-door-go { transform: translate3d(4px, -4px, 0) rotate(-45deg); }"
+    },
+    {
+      "name": "Fila de habilidades",
+      "kind": "custom",
+      "refersTo": "stack-row",
+      "description": "Pieza tipográfica de Habilidades: rótulo atenuado a la izquierda; tecnologías núcleo a 36-60px en 700 y el resto como texto corrido atenuado. Entra con v-reveal.fade.",
+      "html": "<div class=\"ds-stack-row\"><h3 class=\"ds-stack-label\">Frontend</h3><div><ul class=\"ds-stack-core\"><li>Vue.js</li><li>React</li><li>TypeScript</li><li>Tailwind</li></ul><p class=\"ds-stack-rest\">HTML · CSS · JavaScript · Sass · Vite · PWA</p></div></div>",
+      "css": ".ds-stack-row { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 48px; row-gap: 20px; padding: 44px 0; border-top: 1px solid rgb(var(--line, 255 255 255) / 0.12); border-bottom: 1px solid rgb(var(--line, 255 255 255) / 0.12); font-family: \"Bricolage Grotesque Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-stack-label { margin: 0; padding-top: 12px; color: rgb(var(--ink-muted, 176 166 202)); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; } .ds-stack-core { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding: 0; list-style: none; color: rgb(var(--ink-strong, 255 255 255)); font-size: 3.75rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; } .ds-stack-rest { max-width: 48rem; margin: 20px 0 0; color: rgb(var(--ink-muted, 176 166 202)); font-size: 1rem; line-height: 1.625; }"
+    },
+    {
+      "name": "Fila de índice",
+      "kind": "custom",
+      "refersTo": "index-row",
+      "description": "Fila reglada del archivo de proyectos: año tabular, nombre, stack y flecha; en hover gana fondo tenue, sangría y tinta azul.",
+      "html": "<ul class=\"ds-index\"><li class=\"ds-index-row\"><span class=\"ds-index-year\">2024</span><a class=\"ds-index-name\" href=\"#\">Luppro</a><span class=\"ds-index-stack\">Laravel · AWS · Vue</span><svg class=\"ds-index-arrow\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m13 6 6 6-6 6\"/></svg></li><li class=\"ds-index-row\"><span class=\"ds-index-year\">2023</span><a class=\"ds-index-name\" href=\"#\">CRM Interno</a><span class=\"ds-index-stack\">PHP · MySQL · Vue</span><svg class=\"ds-index-arrow\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m13 6 6 6-6 6\"/></svg></li></ul>",
+      "css": ".ds-index { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgb(var(--line, 255 255 255) / 0.12); font-family: \"Bricolage Grotesque Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-index-row { position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1fr) 1.5rem; align-items: center; gap: 16px; padding: 22px 12px; border-bottom: 1px solid rgb(var(--line, 255 255 255) / 0.12); transition: background-color 0.25s ease, padding 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-index-row:hover { padding-left: 20px; background: rgb(var(--ink, 232 227 245) / 0.045); } .ds-index-year { color: rgb(var(--ink-muted, 176 166 202)); font-size: 0.9rem; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-index-name { color: rgb(var(--ink-strong, 255 255 255)); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.015em; text-decoration: none; transition: color 0.2s ease; } .ds-index-row:hover .ds-index-name { color: rgb(var(--accent-ink, 77 183 250)); } .ds-index-stack { overflow: hidden; color: rgb(var(--ink-muted, 176 166 202)); font-size: 0.9rem; text-overflow: ellipsis; white-space: nowrap; } .ds-index-arrow { color: rgb(var(--ink-muted, 176 166 202)); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease; } .ds-index-row:hover .ds-index-arrow { color: rgb(var(--accent-ink, 77 183 250)); transform: translate3d(3px, -3px, 0); }"
+    },
+    {
+      "name": "Píldora de contacto",
+      "kind": "button",
+      "refersTo": "contact-pill",
+      "description": "Enlace secundario de la sección de contacto sobre el campo violeta; el hover invierte a blanco con texto violeta.",
+      "html": "<div class=\"ds-contact-field\"><a class=\"ds-contact-pill\" href=\"#\">LinkedIn</a> <a class=\"ds-contact-pill\" href=\"#\">WhatsApp</a></div>",
+      "css": ".ds-contact-field { display: flex; flex-wrap: wrap; gap: 12px; padding: 32px; border-radius: 16px; background: rgb(var(--brand, 71 51 204)); } .ds-contact-pill { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 9px 21px; border: 1px solid rgb(255 255 255 / 0.45); border-radius: 999px; color: #fff; font-family: \"Bricolage Grotesque Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 1.0625rem; font-weight: 600; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; } .ds-contact-pill:hover { border-color: #fff; background: #fff; color: rgb(var(--brand, 71 51 204)); } .ds-contact-pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Sala de Dos Puertas",
+    "overview": "El sitio no presenta un perfil: hace una pregunta y ofrece dos entradas (el equipo que contrata, el proyecto por construir) hacia recorridos distintos de la misma página. Todo lo demás es la sala detrás de esas puertas: un fondo violeta de noche (o lavanda suave en claro), listas con reglas de 1px y dos campos de color de marca a escala de página, la puerta de contratación y la sección de contacto. El azul #0498f4 no decora: marca acción.\n\nLa voz visual es de oficio, no de espectáculo. Una sola familia (Bricolage Grotesque) en peso 700 con interletraje apretado carga toda la jerarquía; el cuerpo es la misma familia en 400. La estructura se lee como un documento reglado (periodo a la izquierda, contenido a la derecha, línea fina entre filas), no como un muro de tarjetas iguales. El movimiento es CSS puro más un único IntersectionObserver, siempre transform y opacity.\n\nLa evolución conservó la paleta violeta/azul y el isotipo de la marca; se renovaron tipografía, layout, jerarquía y movimiento. Ambos temas existen: oscuro por defecto (noche de trabajo) y claro (lavanda suave); el campo de marca #4733cc es idéntico en los dos.",
+    "keyCharacteristics": [
+      "Violeta de marca como superficie comprometida (puerta 1, contacto), azul solo como acento y acción.",
+      "Una familia tipográfica, un peso de display (700), cifras tabulares en años y periodos.",
+      "Reglas de 1px con alpha 0.12 en lugar de cards; las listas separan, no encierran.",
+      "Titulares enormes alineados a la izquierda con text-wrap: balance; cuerpo con text-wrap: pretty.",
+      "Plano por defecto: la profundidad aparece solo en medios (capturas) y en respuesta a hover.",
+      "Movimiento ligero, único por momento, desactivado bajo prefers-reduced-motion."
+    ],
+    "rules": [
+      { "name": "The Field-Not-Spot Rule", "body": "El violeta de marca se usa como campo (una puerta, una sección) o no se usa como relleno. Nunca como manchas pequeñas de decoración ni como degradado entre dos tonos.", "section": "colors" },
+      { "name": "The Blue-Means-Act Rule", "body": "#0498f4 aparece solo donde algo se puede pulsar, está activo o está en vivo. Si un elemento azul no responde a la interacción, sobra.", "section": "colors" },
+      { "name": "The Ink-Pair Rule", "body": "Texto azul usa la tinta azul legible del tema, nunca #0498f4 directo; texto sobre azul usa #04111f, nunca blanco.", "section": "colors" },
+      { "name": "The One-Voice Rule", "body": "Una familia, un peso de display (700). Si algo necesita énfasis, cambia de tamaño o de color de tinta, no de familia ni de peso.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Años, periodos y cifras llevan tabular-nums para que las columnas reglen.", "section": "typography" },
+      { "name": "The Balance Rule", "body": "Titulares con text-wrap: balance, párrafos con text-wrap: pretty; el interletraje negativo se reserva a 1.5rem y más.", "section": "typography" },
+      { "name": "The Flat-Until-Media Rule", "body": "Texto, listas, chips y botones no llevan sombra. Solo una imagen real (captura) puede elevarse.", "section": "elevation" },
+      { "name": "The Spotlight-Is-Light Rule", "body": "El foco que sigue al puntero en las puertas es luz (gradiente radial blanco 0.16 en la puerta de marca, azul 0.18 en la plana), nunca una sombra ni un borde brillante.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar el violeta de marca (#4733cc) como campo completo (puerta 1, contacto) con texto blanco.",
+      "Do reservar #0498f4 para acción y estado activo; texto azul con la tinta legible del tema.",
+      "Do separar con reglas de 1px (alpha 0.12) y listas en dos columnas de 13rem en lugar de agrupar en cards.",
+      "Do componer toda jerarquía con una sola familia: 700 con -0.03em en titulares de 1.9rem o más, 400 en cuerpo, tabular-nums en años y periodos.",
+      "Do dar voz por tamaño y tinta, no por contenedores: lo central de una lista (tecnologías núcleo) va a 36px a 60px en tinta fuerte y lo accesorio como texto corrido atenuado.",
+      "Do anclar las capturas arriba (object-position: top center) y dejar que el placeholder sea el tono de superficie alta.",
+      "Do mantener los objetivos táctiles en 44px o más (36px solo para chips de acción dentro de una puerta cuyo enlace principal cubre todo el bloque).",
+      "Do animar solo transform y opacity con la curva cubic-bezier(0.16, 1, 0.3, 1), una vez por entrada, y respetar prefers-reduced-motion.",
+      "Do definir cada color nuevo como canal RGB en las variables de ambos temas, de modo que rgb(var(--x) / alpha) funcione."
+    ],
+    "donts": [
+      "Don't presentar una pared de cards iguales: las listas son filas reglas; los casos son medio más texto.",
+      "Don't usar orbes de neón, degradados decorativos de texto ni resplandores fuera del fondo .ground.",
+      "Don't secuestrar el scroll ni sumar motion con librerías pesadas (GSAP, Lenis, SplitType quedaron fuera por decisión del dueño).",
+      "Don't volver a convertir el stack en nubes de chips: los chips son etiquetas de dato dentro de una experiencia o un caso, no la pieza principal de una sección.",
+      "Don't poner sombras en texto, botones, chips o cards; solo los medios llevan sombra.",
+      "Don't usar #0498f4 como color de texto ni texto blanco sobre él.",
+      "Don't introducir una segunda familia tipográfica ni pesos de display distintos de 700.",
+      "Don't fabricar prueba: sin testimonios, logos ni métricas de cliente que el dueño no haya aportado."
+    ]
+  }
+}

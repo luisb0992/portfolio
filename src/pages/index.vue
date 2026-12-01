@@ -1,17 +1,12 @@
 <script setup lang="ts">
-import { onMounted, nextTick } from "vue";
 import Contact from "@/view/partials/Contact.vue";
 import Experience from "@/view/partials/Experience.vue";
+import Hero from "@/view/partials/Hero.vue";
 import Project from "@/view/partials/Project.vue";
 import Skills from "@/view/partials/Skills.vue";
-import Whoiam from "@/view/partials/Whoiam.vue";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { scrollToHashWhenReady } from "@/composables/useScrollToHash";
 
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl as string;
-const route = useRoute();
-const { refresh: refreshSmoothScroll, scrollTo } = useSmoothScroll();
 
 const ogImage = `${siteUrl}/assets/img/og-cover.webp`;
 
@@ -29,22 +24,11 @@ useSeoMeta({
 useHead({
   link: [{ rel: "canonical", href: siteUrl }],
 });
-
-onMounted(async () => {
-  await nextTick();
-  requestAnimationFrame(() => {
-    refreshSmoothScroll();
-    ScrollTrigger.refresh();
-    if (route.hash) {
-      scrollToHashWhenReady(route.hash, scrollTo);
-    }
-  });
-});
 </script>
 
 <template>
   <main id="main">
-    <Whoiam />
+    <Hero />
     <Project />
     <Experience />
     <Skills />

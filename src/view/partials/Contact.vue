@@ -1,65 +1,76 @@
 <script setup lang="ts">
-import { inject, ref } from "vue";
-import { useSectionShowcase } from "@/composables/useSectionShowcase";
-import SectionDecor from "@/components/SectionDecor.vue";
-import SectionHeader from "@/components/SectionHeader.vue";
+import { inject } from "vue";
 
 const RRSS: any = inject("RRSS");
+const links: any = inject("links");
 const trans: any = inject("trans");
-const sectionRoot = ref<HTMLElement | null>(null);
-
-useSectionShowcase(sectionRoot, {
-  variant: "fade",
-  magnetic: ".contact-btn",
-  magneticStrength: "strong",
-});
 </script>
 
 <template>
-  <section
-    id="contact"
-    ref="sectionRoot"
-    class="site-section relative overflow-hidden text-gray-200"
-  >
-    <SectionDecor variant="a" />
+  <section id="contact" class="contact-field section-pad">
+    <div class="container-page">
+      <h2
+        v-reveal
+        class="max-w-[12ch] text-[3.25rem] font-bold leading-[0.97] tracking-[-0.03em] sm:text-7xl lg:text-[6rem]"
+      >
+        {{ trans("contactTitle") }}
+      </h2>
 
-    <div class="relative container mx-auto px-5 py-24">
-      <SectionHeader
-        :eyebrow="trans('contact')"
-        :title="trans('contactme')"
-        :subtitle="trans('contactCopy')"
-      />
+      <p v-reveal="1" class="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">
+        {{ trans("contactCopy") }}
+      </p>
 
-      <div class="mx-auto grid max-w-4xl grid-cols-1 gap-4 md:grid-cols-3">
-        <a
-          data-reveal
-          :href="'mailto:' + RRSS.emailFour"
-          class="contact-btn bg-sky-600 hover:bg-sky-500"
-        >
-          <font-awesome-icon icon="fa-solid fa-envelope" class="contact-btn__icon" />
-          <span class="contact-btn__label break-all">{{ RRSS.emailFour }}</span>
-        </a>
-        <a
-          data-reveal
-          :href="RRSS.linkedin"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-btn border border-white/10 bg-personal-dark-gray-blue-1/80 hover:border-sky-500/40"
-        >
-          <font-awesome-icon icon="fa-brands fa-linkedin-in" class="contact-btn__icon" />
-          <span class="contact-btn__label">LinkedIn</span>
-        </a>
-        <a
-          data-reveal
-          :href="RRSS.whatsapp"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-btn border border-white/10 bg-personal-dark-gray-blue-1/80 hover:border-sky-500/40"
-        >
-          <font-awesome-icon icon="fa-brands fa-whatsapp" class="contact-btn__icon" />
-          <span class="contact-btn__label">WhatsApp</span>
+      <div v-reveal="2" class="mt-12 md:mt-16">
+        <a :href="'mailto:' + RRSS.emailFour" class="contact-mail">
+          {{ RRSS.emailFour }}
         </a>
       </div>
+
+      <ul v-reveal="3" class="m-0 mt-12 flex list-none flex-wrap gap-3 p-0">
+        <li>
+          <a
+            :href="RRSS.linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-pill"
+          >
+            <font-awesome-icon icon="fa-brands fa-linkedin-in" />
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a
+            :href="RRSS.whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-pill"
+          >
+            <font-awesome-icon icon="fa-brands fa-whatsapp" />
+            WhatsApp
+          </a>
+        </li>
+        <li>
+          <a
+            :href="RRSS.github"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-pill"
+          >
+            <font-awesome-icon icon="fa-brands fa-github" />
+            GitHub
+          </a>
+        </li>        <li>
+          <a
+            :href="links.cv"
+            download="Luis-Annunziato-CV.pdf"
+            type="application/pdf"
+            class="contact-pill"
+          >
+            <font-awesome-icon icon="fa-solid fa-file-lines" />
+            {{ trans("downloadCV") }}
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 </template>

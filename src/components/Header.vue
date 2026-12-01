@@ -1,45 +1,71 @@
 <script setup lang="ts">
-import { inject, ref, watch, type Ref } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 import { lang } from "@/lang/config";
 import Logo from "@/components/Logo.vue";
 
-const RRSS: any = inject("RRSS");
 const trans: any = inject("trans");
-const es: Ref<boolean> = ref(lang.lang !== "us");
-const router = useRouter();
 const route = useRoute();
+const { isDark, toggleTheme } = useTheme();
+
 const menuOpen = ref(false);
+const activeId = ref<string>("");
+const isEs = computed(() => lang.lang !== "us");
 
 const navItems = [
-  { id: "home", key: "home" },
   { id: "projects", key: "projects" },
   { id: "experience", key: "experience" },
   { id: "skills", key: "skills" },
   { id: "contact", key: "contact" },
 ] as const;
 
-const changeLanguaje = (toEs: boolean) => {
-  es.value = toEs;
+const setLang = (toEs: boolean) => {
   lang.lang = toEs ? "es" : "us";
 };
 
-const { scrollTo } = useSmoothScroll();
-const { isDark, toggleTheme } = useTheme();
+/** Sección activa: un único IntersectionObserver sobre las anclas del home */
+let observer: IntersectionObserver | undefined;
 
-const toSection = async (id: string) => {
-  menuOpen.value = false;
+const observeSections = () => {
+  observer?.disconnect();
+  activeId.value = "";
+  if (route.path !== "/") return;
 
-  if (route.path !== "/") {
-    await router.push({ path: "/", hash: `#${id}` });
-    return;
-  }
+  observer = new IntersectionObserver(
+    (entries) => {
+      // Primero las que salen, luego las que entran (evita quedarse con una sección vieja)
+      for (const entry of entries) {
+        if (!entry.isIntersecting && activeId.value === entry.target.id) {
+          activeId.value = "";
+        }
+      }
+      for (const entry of entries) {
+        if (entry.isIntersecting) activeId.value = entry.target.id;
+      }
+    },
+    { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+  );
 
-  scrollTo(`#${id}`, { offset: -88, duration: 1.35 });
+  navItems.forEach(({ id }) => {
+    const el = document.getElementById(id);
+    if (el) observer?.observe(el);
+  });
 };
 
+onMounted(observeSections);
+onBeforeUnmount(() => observer?.disconnect());
+
 watch(
-  () => route.fullPath,
+  () => route.path,
+  () => {
+    menuOpen.value = false;
+    // Espera al DOM de la nueva página
+    setTimeout(observeSections, 60);
+  }
+);
+
+watch(
+  () => route.hash,
   () => {
     menuOpen.value = false;
   }
@@ -48,117 +74,90 @@ watch(
 
 <template>
   <header class="site-header sticky top-0 z-50">
-    <div
-      class="site-header__bar mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:h-[4.25rem] md:px-8"
-    >
+    <div class="container-page flex h-16 items-center justify-between gap-4">
       <NuxtLink
-        :to="{ path: '/', hash: '#home' }"
-        class="site-header__brand group flex min-w-0 items-center gap-3"
-        aria-label="Inicio"
+        :to="{ path: '/', hash: '' }"
+        class="flex min-w-0 items-center gap-3"
+        aria-label="LuisAnDev — Inicio"
       >
         <Logo
-          classes="h-9 w-9 rounded-full bg-white/90 object-contain p-0.5 md:h-10 md:w-10"
           src="/assets/img/isotipo-luisandev.webp"
+          :size="36"
+          classes="h-9 w-9 rounded-full bg-white object-contain p-0.5"
         />
-        <span class="site-header__brand-text truncate text-sm font-semibold tracking-wide md:text-[0.95rem]">
+        <span class="truncate text-[0.95rem] font-bold tracking-tight text-strong">
           LuisAnDev
         </span>
       </NuxtLink>
 
-      <nav
-        class="site-header__nav hidden items-center gap-1 lg:flex"
-        aria-label="Principal"
-      >
-        <button
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">
+        <NuxtLink
           v-for="item in navItems"
           :key="item.id"
-          type="button"
-          class="site-header__link"
-          @click="toSection(item.id)"
+          :to="{ path: '/', hash: `#${item.id}` }"
+          class="nav-link"
+          :class="{ 'is-active': activeId === item.id }"
+          :aria-current="activeId === item.id ? 'true' : undefined"
         >
           {{ trans(item.key) }}
-        </button>
+        </NuxtLink>
       </nav>
 
-      <div class="flex items-center gap-2 md:gap-3">
+      <div class="flex items-center gap-1.5 md:gap-2">
         <button
           type="button"
-          class="site-header__theme"
+          class="icon-btn"
           :aria-label="isDark ? trans('themeLight') : trans('themeDark')"
           :title="isDark ? trans('themeLight') : trans('themeDark')"
           @click="toggleTheme()"
         >
           <font-awesome-icon
             :icon="isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"
-            class="fa-fw"
             fixed-width
           />
         </button>
 
         <div
-          class="site-header__lang hidden items-center sm:inline-flex"
+          class="lang-switch hidden sm:inline-flex"
           role="group"
           :aria-label="trans('spanish') + ' / ' + trans('english')"
         >
           <button
             type="button"
-            class="site-header__lang-btn"
-            :class="{ 'is-active': es }"
-            :aria-pressed="es"
+            :class="{ 'is-active': isEs }"
+            :aria-pressed="isEs"
             :aria-label="trans('spanish')"
-            @click="changeLanguaje(true)"
+            @click="setLang(true)"
           >
             {{ trans("spanish") }}
           </button>
           <button
             type="button"
-            class="site-header__lang-btn"
-            :class="{ 'is-active': !es }"
-            :aria-pressed="!es"
+            :class="{ 'is-active': !isEs }"
+            :aria-pressed="!isEs"
             :aria-label="trans('english')"
-            @click="changeLanguaje(false)"
+            @click="setLang(false)"
           >
             {{ trans("english") }}
           </button>
         </div>
 
-        <a
-          :href="RRSS.linkedin"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          class="site-header__icon hidden md:inline-flex"
-        >
-          <font-awesome-icon icon="fa-brands fa-linkedin-in" class="fa-fw" fixed-width />
-        </a>
-        <a
-          :href="RRSS.github"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          class="site-header__icon hidden md:inline-flex"
-        >
-          <font-awesome-icon icon="fa-brands fa-github" class="fa-fw" fixed-width />
-        </a>
-
-        <button
-          type="button"
-          class="site-header__cta hidden sm:inline-flex"
-          @click="toSection('contact')"
+        <NuxtLink
+          :to="{ path: '/', hash: '#contact' }"
+          class="btn btn-primary ml-1 hidden !min-h-[2.5rem] !px-4 !py-2 !text-sm sm:inline-flex"
         >
           {{ trans("contactme") }}
-        </button>
+        </NuxtLink>
 
         <button
           type="button"
-          class="site-header__menu-btn lg:hidden"
+          class="icon-btn lg:hidden"
           :aria-expanded="menuOpen"
           aria-controls="mobile-nav"
           :aria-label="menuOpen ? 'Cerrar menú' : 'Abrir menú'"
           @click="menuOpen = !menuOpen"
         >
-          <span class="sr-only">Menu</span>
-          <span class="site-header__burger" :class="{ 'is-open': menuOpen }" aria-hidden="true">
+          <span class="burger" :class="{ 'is-open': menuOpen }" aria-hidden="true">
             <i></i><i></i>
           </span>
         </button>
@@ -167,75 +166,50 @@ watch(
 
     <div
       id="mobile-nav"
-      class="site-header__drawer lg:hidden"
+      class="drawer lg:hidden"
       :class="{ 'is-open': menuOpen }"
-      :aria-hidden="!menuOpen"
+      :inert="!menuOpen"
     >
-      <nav class="flex flex-col gap-1 px-5 pb-5 pt-2" aria-label="Móvil">
-        <button
-          v-for="item in navItems"
-          :key="item.id"
-          type="button"
-          class="site-header__drawer-link"
-          @click="toSection(item.id)"
-        >
-          {{ trans(item.key) }}
-        </button>
+      <div>
+        <nav class="container-page flex flex-col pb-5 pt-1" aria-label="Móvil">
+          <NuxtLink
+            v-for="item in navItems"
+            :key="item.id"
+            :to="{ path: '/', hash: `#${item.id}` }"
+            class="hairline border-b py-3.5 text-2xl font-bold tracking-tight text-strong"
+            @click="menuOpen = false"
+          >
+            {{ trans(item.key) }}
+          </NuxtLink>
 
-        <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
-          <div class="site-header__lang inline-flex" role="group">
-            <button
-              type="button"
-              class="site-header__lang-btn"
-              :class="{ 'is-active': es }"
-              @click="changeLanguaje(true)"
+          <div class="mt-5 flex items-center justify-between">
+            <div class="lang-switch" role="group">
+              <button
+                type="button"
+                :class="{ 'is-active': isEs }"
+                :aria-pressed="isEs"
+                @click="setLang(true)"
+              >
+                {{ trans("spanish") }}
+              </button>
+              <button
+                type="button"
+                :class="{ 'is-active': !isEs }"
+                :aria-pressed="!isEs"
+                @click="setLang(false)"
+              >
+                {{ trans("english") }}
+              </button>
+            </div>
+            <NuxtLink
+              :to="{ path: '/', hash: '#contact' }"
+              class="btn btn-primary"
             >
-              {{ trans("spanish") }}
-            </button>
-            <button
-              type="button"
-              class="site-header__lang-btn"
-              :class="{ 'is-active': !es }"
-              @click="changeLanguaje(false)"
-            >
-              {{ trans("english") }}
-            </button>
+              {{ trans("contactme") }}
+            </NuxtLink>
           </div>
-
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              class="site-header__theme"
-              :aria-label="isDark ? trans('themeLight') : trans('themeDark')"
-              @click="toggleTheme()"
-            >
-              <font-awesome-icon
-                :icon="isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"
-                class="fa-fw"
-                fixed-width
-              />
-            </button>
-            <a
-              :href="RRSS.linkedin"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              class="site-header__icon"
-            >
-              <font-awesome-icon icon="fa-brands fa-linkedin-in" class="fa-fw" fixed-width />
-            </a>
-            <a
-              :href="RRSS.github"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              class="site-header__icon"
-            >
-              <font-awesome-icon icon="fa-brands fa-github" class="fa-fw" fixed-width />
-            </a>
-          </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
     </div>
   </header>
 </template>

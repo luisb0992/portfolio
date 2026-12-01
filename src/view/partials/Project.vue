@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import { inject, ref } from "vue";
+import { computed, inject, reactive } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import useProject from "@/view/composables/useProject";
-import { useSectionShowcase } from "@/composables/useSectionShowcase";
-import { useProjectMediaMotion } from "@/composables/useProjectMediaMotion";
-import { useProjectScrollStory } from "@/composables/useProjectScrollStory";
 import { projectSlug } from "@/utils/slug";
-import SectionDecor from "@/components/SectionDecor.vue";
 import SectionHeader from "@/components/SectionHeader.vue";
 import DeferredImage from "@/components/DeferredImage.vue";
+import ArrowIcon from "@/components/ArrowIcon.vue";
 
 const {
   tecSelected,
@@ -26,123 +23,120 @@ const {
 const trans: any = inject("trans");
 const route = useRoute();
 const router = useRouter();
-const sectionRoot = ref<HTMLElement | null>(null);
-const gridRoot = ref<HTMLElement | null>(null);
 
-useSectionShowcase(sectionRoot, { variant: "mask" });
-useProjectScrollStory(gridRoot, proyectsOrdered);
-useProjectMediaMotion(gridRoot, proyectsOrdered);
+/** Casos destacados: solo sin filtros. El resto va al índice. */
+const FEATURED = 3;
+const featured = computed(() =>
+  isThereFilter.value ? proyectsOrdered.value.slice(0, FEATURED) : []
+);
+const archive = computed(() =>
+  isThereFilter.value ? proyectsOrdered.value.slice(FEATURED) : proyectsOrdered.value
+);
 
 const slugOf = (image: string, year: string) => projectSlug(image, year);
+const stackOf = (tecnologies: { category: string }[], max = 3) =>
+  tecnologies
+    .slice(0, max)
+    .map((t) => t.category)
+    .join(" · ");
+
+/** La vista previa del índice carga su imagen solo en el primer hover/foco. */
+const peeked = reactive<Record<string, boolean>>({});
+const peek = (key: string) => {
+  peeked[key] = true;
+};
 
 /** Deja #projects en el historial para que "atrás" vuelva a la sección */
 const openProject = async (slug: string) => {
-  if (
-    import.meta.client &&
-    route.path === "/" &&
-    route.hash !== "#projects"
-  ) {
+  if (import.meta.client && route.path === "/" && route.hash !== "#projects") {
     window.history.replaceState(window.history.state, "", "/#projects");
   }
   await router.push(`/proyecto/${slug}`);
 };
-
-const padIndex = (index: number) => String(index + 1).padStart(2, "0");
 </script>
 
 <template>
-  <section
-    id="projects"
-    ref="sectionRoot"
-    class="site-section relative overflow-hidden text-gray-200"
-  >
-    <SectionDecor variant="a" />
+  <section id="projects" class="section-pad">
+    <div class="container-page">
+      <SectionHeader :title="trans('projects')" :subtitle="trans('projectsLead')" />
 
-    <div class="relative mx-auto max-w-6xl px-5 py-24 md:px-8">
-      <SectionHeader
-        :eyebrow="trans('selectedWork')"
-        :title="trans('projects')"
-        :subtitle="trans('projectsLead')"
-      />
-
-      <div class="projects-toolbar mb-12" data-reveal>
-        <div class="projects-toolbar__filters">
-          <label class="projects-toolbar__field">
-            <span class="sr-only">{{ trans("technologies") }}</span>
-            <select
-              v-model="tecSelected"
-              class="filter-select projects-toolbar__select"
-              @change="filterForTechnologie()"
-            >
-              <option value="0">{{ trans("technologies") }}</option>
-              <option
-                v-for="(label, key) in technologies"
-                :key="key"
-                :value="key"
-              >
-                {{ label }}
-              </option>
-            </select>
-          </label>
-          <label class="projects-toolbar__field">
-            <span class="sr-only">{{ trans("ano") }}</span>
-            <select
-              v-model="yearSelected"
-              class="filter-select projects-toolbar__select"
-              @change="filterForYear()"
-            >
-              <option value="0">{{ trans("ano") }}</option>
-              <option v-for="year in years" :key="year" :value="year">
-                {{ year }}
-              </option>
-            </select>
-          </label>
-        </div>
+      <div v-reveal class="mb-10 flex flex-wrap items-center gap-3">
+        <label>
+          <span class="sr-only">{{ trans("technologies") }}</span>
+          <select
+            v-model="tecSelected"
+            class="filter-select"
+            @change="filterForTechnologie()"
+          >
+            <option value="0">{{ trans("technologies") }}</option>
+            <option v-for="(label, key) in technologies" :key="key" :value="key">
+              {{ label }}
+            </option>
+          </select>
+        </label>
+        <label>
+          <span class="sr-only">{{ trans("ano") }}</span>
+          <select
+            v-model="yearSelected"
+            class="filter-select"
+            @change="filterForYear()"
+          >
+            <option value="0">{{ trans("ano") }}</option>
+            <option v-for="year in years" :key="year" :value="year">
+              {{ year }}
+            </option>
+          </select>
+        </label>
+        <p
+          v-if="!isThereFilter"
+          class="text-sm font-medium text-muted"
+          aria-live="polite"
+        >
+          {{ proyectsOrdered.length }} {{ trans("results") }}
+        </p>
       </div>
 
-      <div ref="gridRoot" class="projects-list">
+      <!-- Casos destacados -->
+      <div v-if="featured.length" class="grid gap-x-8 gap-y-14 lg:grid-cols-12">
         <article
-          v-for="(proyect, index) in proyectsOrdered"
-          :key="proyect.name + '-' + proyect.year + '-' + index"
-          data-stagger
-          class="project-item group"
+          v-for="(proyect, index) in featured"
+          :key="proyect.name + '-' + proyect.year"
+          v-reveal="index"
+          class="case"
+          :class="
+            index === 0
+              ? 'lg:col-span-12 lg:grid-cols-12 lg:items-center lg:gap-12'
+              : 'lg:col-span-6'
+          "
         >
           <NuxtLink
             :to="`/proyecto/${slugOf(proyect.image, proyect.year)}`"
-            class="project-item__media project-vt"
-            :style="{
-              viewTransitionName: `project-${projectSlug(proyect.image)}`,
-            }"
+            class="case__media project-vt"
+            :class="index === 0 ? 'lg:col-span-7' : ''"
+            :style="{ viewTransitionName: `project-${projectSlug(proyect.image)}` }"
+            tabindex="-1"
+            aria-hidden="true"
             @click.prevent="openProject(slugOf(proyect.image, proyect.year))"
           >
             <DeferredImage
               :src="`/assets/img/projects/${proyect.image}`"
-              :alt="proyect.name"
+              alt=""
               :width="720"
               :height="450"
-              :eager="index < 2"
-              img-class="project-item__img"
+              :eager="index === 0"
             />
-            <span class="project-item__index" aria-hidden="true">
-              {{ padIndex(index) }}
-            </span>
           </NuxtLink>
 
-          <div class="project-item__body">
-            <div class="project-item__meta">
-              <span class="project-item__year">{{ proyect.year }}</span>
-              <span class="project-item__dot" aria-hidden="true"></span>
-              <span class="project-item__stack">
-                {{
-                  proyect.tecnologies
-                    .slice(0, 3)
-                    .map((t) => t.category)
-                    .join(" · ")
-                }}
-              </span>
-            </div>
-
-            <h3 class="project-item__title">
+          <div class="flex flex-col gap-3.5" :class="index === 0 ? 'lg:col-span-5' : ''">
+            <p class="flex items-center gap-2 text-sm font-medium text-muted">
+              <span class="font-semibold text-accent-ink tabular-nums">{{ proyect.year }}</span>
+              <span aria-hidden="true">·</span>
+              <span class="truncate">{{ stackOf(proyect.tecnologies) }}</span>
+            </p>
+            <h3
+              class="case__title text-3xl font-bold leading-[1.05] tracking-[-0.03em] md:text-[2.5rem]"
+              :class="index === 0 ? 'lg:text-5xl' : ''"
+            >
               <NuxtLink
                 :to="`/proyecto/${slugOf(proyect.image, proyect.year)}`"
                 @click.prevent="openProject(slugOf(proyect.image, proyect.year))"
@@ -150,26 +144,20 @@ const padIndex = (index: number) => String(index + 1).padStart(2, "0");
                 {{ proyect.name }}
               </NuxtLink>
             </h3>
-
-            <p class="project-item__desc">
+            <p class="line-clamp-3 max-w-xl text-base leading-relaxed text-muted">
               {{ proyect.description }}
             </p>
-
-            <div class="project-item__actions">
-              <NuxtLink
-                :to="`/proyecto/${slugOf(proyect.image, proyect.year)}`"
-                class="project-item__link"
-                @click.prevent="openProject(slugOf(proyect.image, proyect.year))"
-              >
+            <div class="mt-1 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <span class="arrow-link">
                 {{ trans("viewCase") }}
-                <span aria-hidden="true">→</span>
-              </NuxtLink>
+                <ArrowIcon />
+              </span>
               <a
                 v-if="proyect.url"
                 :href="proyect.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="project-item__link project-item__link--muted"
+                class="case__link text-sm font-semibold text-muted underline-offset-4 hover:text-strong hover:underline"
               >
                 {{ trans("visitarSitio") }}
               </a>
@@ -178,16 +166,60 @@ const padIndex = (index: number) => String(index + 1).padStart(2, "0");
         </article>
       </div>
 
-      <div
-        v-if="isThereFilter"
-        class="mt-14 flex items-center justify-center"
-        data-reveal
-      >
-        <button
-          type="button"
-          class="projects-more"
-          @click="showMoreOrLessProjects()"
+      <!-- Índice -->
+      <div v-if="archive.length" :class="featured.length ? 'mt-20 md:mt-28' : ''">
+        <h3
+          v-if="featured.length"
+          v-reveal
+          class="mb-4 text-2xl font-bold tracking-[-0.02em] md:text-3xl"
         >
+          {{ trans("projectsArchive") }}
+        </h3>
+        <ul class="m-0 list-none border-t p-0 hairline">
+          <li
+            v-for="(proyect, index) in archive"
+            :key="proyect.name + '-' + proyect.year + '-' + index"
+            v-reveal
+            class="index-row"
+            @pointerenter="peek(proyect.name + proyect.year)"
+            @focusin="peek(proyect.name + proyect.year)"
+          >
+            <span class="index-row__year tabular-nums">{{ proyect.year }}</span>
+            <span class="min-w-0">
+              <NuxtLink
+                :to="`/proyecto/${slugOf(proyect.image, proyect.year)}`"
+                class="index-row__name"
+                @click.prevent="openProject(slugOf(proyect.image, proyect.year))"
+              >
+                {{ proyect.name }}
+              </NuxtLink>
+            </span>
+            <span class="index-row__stack">{{ stackOf(proyect.tecnologies, 4) }}</span>
+            <ArrowIcon class="index-row__arrow text-xl" />
+
+            <span class="index-row__peek" aria-hidden="true">
+              <img
+                v-if="peeked[proyect.name + proyect.year]"
+                :src="`/assets/img/projects/${proyect.image}`"
+                alt=""
+                width="360"
+                height="225"
+                decoding="async"
+              />
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <p
+        v-if="!featured.length && !archive.length"
+        class="py-16 text-center text-muted"
+      >
+        {{ trans("noResults") }}
+      </p>
+
+      <div v-if="isThereFilter" class="mt-12 flex justify-center">
+        <button type="button" class="btn btn-ghost" @click="showMoreOrLessProjects()">
           <span v-if="showMoreProjects">{{ trans("showMore") }}</span>
           <span v-else>{{ trans("showLess") }}</span>
         </button>

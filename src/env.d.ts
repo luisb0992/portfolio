@@ -12,19 +12,6 @@ interface ImportMeta {
   readonly server: boolean;
 }
 
-declare module "#app" {
-  interface NuxtApp {
-    $lenis: {
-      instance: unknown;
-      scrollTo: (
-        target: string | number | HTMLElement,
-        options?: { offset?: number; immediate?: boolean; duration?: number }
-      ) => void;
-      refresh: () => void;
-    };
-  }
-}
-
 interface ViewTransition {
   finished: Promise<void>;
   ready: Promise<void>;

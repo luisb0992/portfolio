@@ -34,8 +34,7 @@ export default defineNuxtConfig({
   },
   css: [
     "@fortawesome/fontawesome-svg-core/styles.css",
-    "@fontsource-variable/space-grotesk/index.css",
-    "lenis/dist/lenis.css",
+    "@fontsource-variable/bricolage-grotesque/wght.css",
     "~/assets/css/tailwind.css",
   ],
   modules: ["@nuxtjs/sitemap"],

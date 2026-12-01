@@ -1,7 +1,10 @@
 <template>
-  <img :src="src" alt="Personal logo" :class="classes" />
+  <img :src="src" alt="" :width="size" :height="size" :class="classes" />
 </template>
 
 <script setup lang="ts">
-defineProps<{ classes: string; src: string }>();
+withDefaults(defineProps<{ classes?: string; src: string; size?: number }>(), {
+  classes: "",
+  size: 40,
+});
 </script>

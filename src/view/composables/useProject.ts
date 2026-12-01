@@ -8,7 +8,8 @@ import {
 import { getProjectsByLang } from "@/utils/projects";
 import type { Project } from "@/Types/projects/project";
 
-const PROJECT_LIMIT = 8;
+/** 3 casos destacados + 8 filas de índice; "Mostrar más" revela el resto. */
+const PROJECT_LIMIT = 11;
 
 const sortByYearDesc = (projects: Project[]): Project[] =>
   [...projects].sort(

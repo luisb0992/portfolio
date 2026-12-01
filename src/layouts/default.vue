@@ -5,7 +5,7 @@ import ScrollProgress from "@/components/ScrollProgress.vue";
 </script>
 
 <template>
-  <div class="page-shell min-h-screen">
+  <div class="min-h-screen">
     <ScrollProgress />
     <Header />
     <slot />
