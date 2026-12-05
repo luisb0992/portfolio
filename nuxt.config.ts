@@ -44,7 +44,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     resendApiKey: process.env.RESEND_API_KEY || "",
-    resendFrom: process.env.RESEND_FROM || "LuisAnDev <onboarding@resend.dev>",
+    resendFrom: process.env.RESEND_FROM || "Luisandev - portfolio <onboarding@resend.dev>",
     resendTo: process.env.RESEND_TO || "luisbarrios0992@gmail.com",
     public: {
       siteUrl,
