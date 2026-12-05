@@ -34,7 +34,7 @@ Un senior que cubre producto, backend, infraestructura en AWS y liderazgo técni
 - Idioma de trabajo y de copy: español (con versión us).
 
 ## Evidence on Hand
-- 32 proyectos reales con capturas en src/public/assets/img/projects/ (datos en src/API/DB/ES/es.json y US/us.json).
+- 33 proyectos reales con capturas en src/public/assets/img/projects/ (datos en src/API/DB/ES/es.json y US/us.json).
 - 7 experiencias laborales (2017–actualidad) en src/data/experience.ts.
 - CV PDF de 1 página en src/public/assets/cv/Luis-Annunziato-CV.pdf.
 - No hay testimonios, métricas de clientes verificadas ni logos de clientes: no se fabrican.

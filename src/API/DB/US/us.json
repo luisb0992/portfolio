@@ -1004,6 +1004,51 @@
         ]
       },
       {
+        "name": "Miekipo",
+        "description": "Multi-sport platform to find nearby academies and run them: sign-ups, training, tournaments, matches, and payments. Public site, admin panel, and store apps, with Webpay and Mercado Pago.",
+        "image": "miekipo.webp",
+        "url": "https://miekipo.com/",
+        "repo": "#",
+        "year": "2026",
+        "tecnologies": [
+          {
+            "category": "Laravel",
+            "clase": "danger"
+          },
+          {
+            "category": "Vue",
+            "clase": "success"
+          },
+          {
+            "category": "Docker",
+            "clase": "info"
+          },
+          {
+            "category": "CI/CD",
+            "clase": "success"
+          },
+          {
+            "category": "API",
+            "clase": "success"
+          }
+        ],
+        "tags": [
+          "sports",
+          "academies",
+          "multi-sport",
+          "payments",
+          "clubs"
+        ],
+        "architecture": "Laravel · Vue 3 · Nuxt 4 · MySQL and Redis · Docker · GitLab CI and Dokploy.",
+        "contributions": [
+          "API for clubs, teams, training, tournaments, matches, venues, and bookings",
+          "Vue 3 panel and Nuxt 4 landing to search academies, sign up, and pay",
+          "Charges with Webpay Plus, Oneclick, and Mercado Pago, plus academy accounting",
+          "WhatsApp Business, chat, notifications, and an AI gateway",
+          "Docker, Redis queues, and GitLab CI/CD with Dokploy deploys"
+        ]
+      },
+      {
         "name": "Luppro",
         "description": "Advertising and rewards social network in Venezuela: users monetize their attention and advertisers pay for results. 322K+ registered customers, with API, web, and mobile app in production and multi-country expansion to Brazil.",
         "image": "luppro.webp",

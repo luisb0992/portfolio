@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
 import ArrowIcon from "@/components/ArrowIcon.vue";
+import ScrambleText from "@/components/ScrambleText.vue";
+import SkillMarquee from "@/components/SkillMarquee.vue";
 import { getProjectsByLang } from "@/utils/projects";
 import { lang } from "@/lang/config";
 
@@ -26,14 +28,14 @@ const onDoorMove = (event: PointerEvent) => {
 </script>
 
 <template>
-  <section id="home" class="ground relative">
-    <div class="container-page pb-14 pt-7 md:pb-20 md:pt-8">
+  <section id="home" class="hero-fit ground relative">
+    <div class="hero-fit__inner container-page">
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-end lg:gap-14">
         <h1
-          class="text-[2.75rem] font-bold leading-[0.97] tracking-[-0.03em] sm:text-6xl lg:text-[4.75rem]"
+          class="text-[clamp(2.05rem,4.6vw+1.4dvh,4.75rem)] font-bold leading-[1.02] tracking-[-0.03em]"
         >
           <span class="hero-line" style="--i: 0">
-            <span>{{ trans("fullName") }}</span>
+            <ScrambleText :text="trans('fullName')" :delay="60" />
           </span>
           <span class="hero-line" style="--i: 1">
             <span class="text-muted">{{ trans("heroTitleRest") }}</span>
@@ -51,17 +53,17 @@ const onDoorMove = (event: PointerEvent) => {
             </span>
             <span class="hidden text-[0.95rem] text-muted sm:block">{{ trans("openToRoles") }}</span>
           </div>
-
         </div>
       </div>
 
+    <div class="hero-fit__stage">
       <p
-        class="hero-rise mb-3 mt-7 text-xl font-bold tracking-[-0.01em] text-strong md:mt-8"
+        class="hero-rise text-xl font-bold tracking-[-0.01em] text-strong"
         style="--i: 1"
       >
         {{ trans("doorsPrompt") }}
       </p>
-      <div class="grid gap-4 md:grid-cols-2 md:gap-5">
+      <div class="hero-fit__grid grid gap-4 md:grid-cols-2 md:gap-5">
         <!-- Puerta 1: equipos que contratan -->
         <article
           class="door door--brand hero-rise"
@@ -70,7 +72,7 @@ const onDoorMove = (event: PointerEvent) => {
         >
           <div>
             <h2
-              class="max-w-[15ch] text-[1.9rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[2.5rem]"
+              class="max-w-[16ch] font-bold leading-[1.05] tracking-[-0.03em]"
             >
               <NuxtLink :to="{ path: '/', hash: '#experience' }" class="door__main">
                 {{ trans("doorHireTitle") }}
@@ -131,7 +133,7 @@ const onDoorMove = (event: PointerEvent) => {
         >
           <div>
             <h2
-              class="max-w-[15ch] text-[1.9rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[2.5rem]"
+              class="max-w-[16ch] font-bold leading-[1.05] tracking-[-0.03em]"
             >
               <NuxtLink :to="{ path: '/', hash: '#projects' }" class="door__main">
                 {{ trans("doorBuildTitle") }}
@@ -166,5 +168,7 @@ const onDoorMove = (event: PointerEvent) => {
         </article>
       </div>
     </div>
+    </div>
+    <SkillMarquee />
   </section>
 </template>

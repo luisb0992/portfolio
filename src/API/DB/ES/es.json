@@ -1004,6 +1004,51 @@
         ]
       },
       {
+        "name": "Miekipo",
+        "description": "Plataforma multideporte para encontrar academias cerca y operarlas: inscripciones, entrenamientos, torneos, partidos y cobros. Sitio público, panel de administración y apps en tiendas, con pagos Webpay y Mercado Pago.",
+        "image": "miekipo.webp",
+        "url": "https://miekipo.com/",
+        "repo": "#",
+        "year": "2026",
+        "tecnologies": [
+          {
+            "category": "Laravel",
+            "clase": "danger"
+          },
+          {
+            "category": "Vue",
+            "clase": "success"
+          },
+          {
+            "category": "Docker",
+            "clase": "info"
+          },
+          {
+            "category": "CI/CD",
+            "clase": "success"
+          },
+          {
+            "category": "API",
+            "clase": "success"
+          }
+        ],
+        "tags": [
+          "deporte",
+          "academias",
+          "multideporte",
+          "pagos",
+          "clubes"
+        ],
+        "architecture": "Laravel · Vue 3 · Nuxt 4 · MySQL y Redis · Docker · GitLab CI y Dokploy.",
+        "contributions": [
+          "API de clubes, equipos, entrenamientos, torneos, partidos, recintos y reservas",
+          "Panel en Vue 3 y landing en Nuxt 4 para buscar academias, inscribirse y pagar",
+          "Cobros con Webpay Plus, Oneclick y Mercado Pago, y contabilidad de la academia",
+          "WhatsApp Business, chat, notificaciones y pasarela de IA",
+          "Docker, colas con Redis y CI/CD en GitLab con despliegue en Dokploy"
+        ]
+      },
+      {
         "name": "Luppro",
         "description": "Red social de publicidad y recompensas en Venezuela: los usuarios monetizan su atención y los anunciantes pagan por resultados. Más de 322 mil clientes registrados, con API, web y app móvil en producción y expansión multipaís a Brasil.",
         "image": "luppro.webp",
